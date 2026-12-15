@@ -12,11 +12,15 @@ class PaperAccountError(RuntimeError):
 
 
 def assert_paper(endpoint: str, account_number: str, expected_number: str | None) -> bool:
-    """Pure guard. Raise unless the endpoint is the paper endpoint and the account number
-    matches the pinned one. Compared as a boolean; the number is never printed."""
+    """Pure guard. Raise unless the endpoint is the paper endpoint AND a pin is configured AND
+    the account number matches it. Fails CLOSED when the pin is missing, so a forgotten
+    ALPACA_ACCOUNT_NUMBER can never let a wrong account through. Compared as a boolean; the
+    number is never printed."""
     if endpoint.rstrip("/") != PAPER_ENDPOINT:
         raise PaperAccountError("refusing: client is not pointed at the paper endpoint")
-    if expected_number and str(account_number) != str(expected_number):
+    if not expected_number:
+        raise PaperAccountError("refusing: ALPACA_ACCOUNT_NUMBER pin is not set")
+    if str(account_number) != str(expected_number):
         raise PaperAccountError("refusing: account number does not match the pinned paper account")
     return True
 

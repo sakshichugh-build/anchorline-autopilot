@@ -27,6 +27,14 @@ def test_account_number_mismatch_refuses():
         assert_paper(PAPER_ENDPOINT, "WRONG", "PA123")
 
 
+def test_unset_pin_fails_closed():
+    # A forgotten ALPACA_ACCOUNT_NUMBER must NOT silently let any account through.
+    with pytest.raises(PaperAccountError):
+        assert_paper(PAPER_ENDPOINT, "PA123", None)
+    with pytest.raises(PaperAccountError):
+        assert_paper(PAPER_ENDPOINT, "PA123", "")
+
+
 def test_no_paper_false_anywhere_in_src():
     for py in SRC.rglob("*.py"):
         assert "paper=False" not in py.read_text(), f"paper=False found in {py}"

@@ -126,30 +126,55 @@ def _entries(job: str, now: datetime, rid: str) -> dict:  # pragma: no cover
     if cond.paused:
         return {"exits": exited, "entries": 0, "note": "paused"}
 
+    from . import orders, portfolio
     entered = 0
-    ctx = _portfolio_context(client, now, rid, cond)
+    ctx, exposure = _portfolio_context(client, now, rid, cond)
     for prop in _proposals_from_judge(items, universe, cond):
+        sector = universe.get(prop.symbol, {}).get("sector", "")
+        prop.theme = sector  # concentration counts by sector, consistent with the context
+        ctx.existing_value = exposure.get(prop.symbol, 0.0)  # cumulative per-symbol exposure
         res = gate_entry(prop, ctx)
         if res.approved:
-            from . import orders
             orders.submit_entry(client, res.approval)
-            ctx.committed_cash += res.approval.qty * prop.price
-            ctx.entries_today += 1
-            ctx.open_positions += 1
+            portfolio.apply_fill(ctx, exposure, symbol=prop.symbol, sector=sector,
+                                 value=res.approval.qty * prop.price)
             entered += 1
         else:
             logging_.append("rejections", {"symbol": prop.symbol, "codes": res.codes})
     return {"exits": exited, "entries": entered}
 
 
-def _portfolio_context(client, now, rid, cond) -> GateContext:  # pragma: no cover
+def _portfolio_context(client, now, rid, cond):  # pragma: no cover
+    """Build the gate context from REAL broker state via the pure portfolio.build_context."""
+    from . import portfolio
+    pilot = load_pilot()
     acct = client.get_account()
-    nav = float(acct.equity)
-    return GateContext(
-        paper=True, halt=state.halt_present(), market_open=market.is_open(market.get_clock(client)),
-        run_id=rid, nav=nav, cash=float(acct.cash),
-        is_friday=now.weekday() == 4, conditions=cond, universe=load_universe(),
+    positions = [{"symbol": p.symbol, "value": float(p.market_value)}
+                 for p in client.get_all_positions()]
+    snaps = logging_.read("nav_snapshots")
+    prior_nav = float(snaps[-1]["nav"]) if snaps else None
+    return portfolio.build_context(
+        nav=float(acct.equity), cash=float(acct.cash), run_id=rid,
+        positions=positions, recent_exits=_recent_exit_symbols(now.date()),
+        nav_start=pilot.account.starting_equity, prior_nav=prior_nav,
+        is_friday=now.weekday() == 4,
+        market_open=market.is_open(market.get_clock(client)),
+        halt=state.halt_present(), conditions=cond, universe=load_universe(),
     )
+
+
+def _recent_exit_symbols(today: date) -> list[str]:  # pragma: no cover
+    from .exits import weekdays_between
+    out = set()
+    for t in logging_.read("trades"):
+        if t.get("status") == "closed" and t.get("exit_date"):
+            try:
+                ed = date.fromisoformat(t["exit_date"])
+            except ValueError:
+                continue
+            if weekdays_between(ed, today) <= 1:
+                out.add(t["symbol"])
+    return list(out)
 
 
 def _proposals_from_judge(items, universe, cond) -> list[Proposal]:  # pragma: no cover
