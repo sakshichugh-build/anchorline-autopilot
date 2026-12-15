@@ -1,0 +1,86 @@
+
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anchorline Autopilot — overview</title>
+  <link rel="stylesheet" href="./assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./index.html">
+      <span class="mark">◈</span> Anchorline <span class="muted">Autopilot</span>
+    </a>
+    <div class="asof">
+      as of 2026-12-17 17:05 UTC
+      
+    </div>
+  </div>
+  <nav class="tabs wrap">
+    <a href="./index.html" class="on">Overview</a>
+    <a href="./karthik/" class="">Investment head</a>
+    <a href="./family/" class="">Client family</a>
+    <a href="./anand/" class="">Owner</a>
+  </nav>
+</header>
+
+
+<div class="banner sample wrap-full"><div class="wrap">
+  <strong>Sample data.</strong> Awaiting go-live — these figures are seeded for layout.
+  Live Alpaca paper trades replace them automatically once the owner sets the keys.
+</div></div>
+
+
+<main class="wrap">
+<h1>Pilot overview</h1>
+<p class="sub">Autonomous, news-driven US-equity pilot on an Alpaca paper account · trading window 16–18 Dec 2026</p>
+
+<div class="kpis">
+  <div class="kpi"><div class="k">NAV</div><div class="v">$101,180</div>
+    <div class="d pos">+0.56% today</div></div>
+  <div class="kpi"><div class="k">Total return</div>
+    <div class="v pos">+1.18%</div>
+    <div class="d muted">from $100,000</div></div>
+  <div class="kpi"><div class="k">vs SPY</div>
+    <div class="v pos">+0.78%</div>
+    <div class="d muted">same window</div></div>
+  <div class="kpi"><div class="k">Completed trades</div>
+    <div class="v">11<span class="muted" style="font-size:16px">/20</span></div>
+    <div class="d muted">win rate 81.8%</div></div>
+  <div class="kpi"><div class="k">Cost to run</div>
+    <div class="v">$0.04</div><div class="d muted">cumulative</div></div>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0">Portfolio vs SPY</h2>
+  <svg viewBox="0 0 720 240" class="navchart" role="img"
+      aria-label="Portfolio value versus SPY, rebased to 100">
+  <line x1="32" y1="139.2" x2="688" y2="139.2" class="grid"/>
+  <polyline points="32.0,121.9 688.0,111.6" class="line-spy"/>
+  <polyline points="32.0,139.2 688.0,100.8" class="line-nav"/>
+  <text x="32" y="20" class="axis">rebased to 100</text>
+  <text x="32" y="230" class="axis" text-anchor="middle">12-16</text><text x="688" y="230" class="axis" text-anchor="middle">12-17</text>
+</svg>
+  <div class="legend"><span><i class="n"></i>Portfolio</span><span><i class="s"></i>SPY</span></div>
+</div>
+
+<h2>Three views</h2>
+<div class="cards3">
+  <a class="navlink" href="./karthik/"><h3>Investment head →</h3>
+    <p>Every trade, its reason and source link, rejections, source trust, conditions, and the daily cost to run.</p></a>
+  <a class="navlink" href="./family/"><h3>Client family →</h3>
+    <p>Each of the 14 families' pro-rata share in plain language. Iyer Family is the live showcase.</p></a>
+  <a class="navlink" href="./anand/"><h3>Owner →</h3>
+    <p>One screen: equity vs SPY, completed trades, win rate, largest position and today's status.</p></a>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+  Anchorline Capital pilot · Alpaca <strong>paper</strong> account · not investment advice,
+  a learning exercise. Public, read-only; production would add authentication.
+</div></footer>
+</body>
+</html>

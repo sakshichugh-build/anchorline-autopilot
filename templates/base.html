@@ -1,0 +1,44 @@
+{% set base = base|default('.') %}
+{% set active %}{% block active %}overview{% endblock %}{% endset %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Anchorline Autopilot{% endblock %}</title>
+  <link rel="stylesheet" href="{{ base }}/assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="{{ base }}/index.html">
+      <span class="mark">◈</span> Anchorline <span class="muted">Autopilot</span>
+    </a>
+    <div class="asof">
+      as of {{ as_of[:16]|replace('T',' ') }} UTC
+      {% if stale %}<span class="badge warn">STALE &gt;26h</span>{% endif %}
+    </div>
+  </div>
+  <nav class="tabs wrap">
+    <a href="{{ base }}/index.html" class="{{ 'on' if active=='overview' }}">Overview</a>
+    <a href="{{ base }}/karthik/" class="{{ 'on' if active=='karthik' }}">Investment head</a>
+    <a href="{{ base }}/family/" class="{{ 'on' if active=='family' }}">Client family</a>
+    <a href="{{ base }}/anand/" class="{{ 'on' if active=='anand' }}">Owner</a>
+  </nav>
+</header>
+
+{% if mode == 'sample' %}
+<div class="banner sample wrap-full"><div class="wrap">
+  <strong>Sample data.</strong> Awaiting go-live — these figures are seeded for layout.
+  Live Alpaca paper trades replace them automatically once the owner sets the keys.
+</div></div>
+{% endif %}
+
+<main class="wrap">{% block content %}{% endblock %}</main>
+
+<footer class="foot"><div class="wrap">
+  Anchorline Capital pilot · Alpaca <strong>paper</strong> account · not investment advice,
+  a learning exercise. Public, read-only; production would add authentication.
+</div></footer>
+</body>
+</html>

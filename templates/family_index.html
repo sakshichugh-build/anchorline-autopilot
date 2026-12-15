@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block active %}family{% endblock %}
+{% block title %}Client families{% endblock %}
+{% block content %}
+<h1>Client families</h1>
+<p class="sub">14 families share the pilot pro-rata. Figures are each family's slice of the pool.
+  Iyer Family is the live showcase.</p>
+
+<div class="tablewrap"><table>
+  <thead><tr><th>Family</th><th class="num">Share</th><th class="num">Value</th>
+    <th class="num">P&amp;L</th><th></th></tr></thead>
+  <tbody>
+  {% for f in families %}
+    {% set value = nav * f.units / 100 %}
+    {% set pnl = (nav - start) * f.units / 100 %}
+    <tr><td class="sym">{{ f.name }}
+        {% if f.id=='f01' %}<span class="badge on">showcase</span>{% endif %}</td>
+      <td class="num">{{ f.units }}%</td>
+      <td class="num">{{ value|money }}</td>
+      <td class="num {{ pnl|signclass }}">{{ pnl|money2 }}</td>
+      <td><a href="{{ base }}/family/{{ f.id }}/">open →</a></td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+<p class="muted" style="font-size:12.5px;margin-top:10px">
+  Shares sum to 100%. Families are fictional, seeded for the pilot.</p>
+{% endblock %}

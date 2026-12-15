@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block active %}karthik{% endblock %}
+{% block title %}Investment head — Karthik{% endblock %}
+{% block content %}
+<h1>Investment-head view</h1>
+<p class="sub">Karthik · every decision, its evidence, and the cost of running the system</p>
+
+<div class="kpis">
+  <div class="kpi"><div class="k">NAV</div><div class="v">{{ nav|money }}</div>
+    <div class="d {{ day_change|signclass }}">{{ day_change|pct }} today</div></div>
+  <div class="kpi"><div class="k">Total / vs SPY</div>
+    <div class="v {{ total_return|signclass }}">{{ total_return|pct }}</div>
+    <div class="d {{ vs_spy|signclass }}">{{ vs_spy|pct }} vs SPY</div></div>
+  <div class="kpi"><div class="k">Completed</div><div class="v">{{ completed }}/{{ target }}</div>
+    <div class="d muted">{{ open_positions|length }} open</div></div>
+  <div class="kpi"><div class="k">Cash reserve</div><div class="v">{{ (cash/nav*100)|round(1) }}%</div>
+    <div class="d muted">floor 10%</div></div>
+  <div class="kpi"><div class="k">Cost to run</div><div class="v">{{ running_cost|money2 }}</div>
+    <div class="d muted">LLM tokens; infra $0</div></div>
+</div>
+
+<div class="card"><h2 style="margin-top:0">Portfolio vs SPY</h2>{{ chart|safe }}
+  <div class="legend"><span><i class="n"></i>Portfolio</span><span><i class="s"></i>SPY</span></div></div>
+
+<h2>Open positions</h2>
+<div class="tablewrap"><table>
+  <thead><tr><th>Symbol</th><th class="num">Qty</th><th class="num">% NAV</th>
+    <th>Entry</th><th>Forced exit</th><th>Reason</th><th class="num">Trust</th></tr></thead>
+  <tbody>
+  {% for p in open_positions %}
+    <tr><td class="sym">{{ p.symbol }}</td><td class="num">{{ p.qty }}</td>
+      <td class="num">{{ p.pct_of_nav|pct0 }}</td><td>{{ p.entry_date }}</td>
+      <td>{{ p.forced_exit_date }} <span class="muted">({{ p.days_to_exit }}d)</span></td>
+      <td class="reason">{{ p.reason }}</td>
+      <td class="num">{{ p.trust_weight }}</td></tr>
+  {% else %}<tr><td colspan="7" class="muted">No open positions.</td></tr>{% endfor %}
+  </tbody>
+</table></div>
+
+<h2>All trades — reason, evidence &amp; source</h2>
+<div class="tablewrap"><table>
+  <thead><tr><th>Symbol</th><th>Side</th><th class="num">% NAV</th><th>Reason</th>
+    <th>Evidence</th><th>Source</th><th class="num">Trust</th><th>Status</th><th class="num">P&amp;L</th></tr></thead>
+  <tbody>
+  {% for t in trades %}
+    <tr><td class="sym">{{ t.symbol }}</td><td>{{ t.side }}</td>
+      <td class="num">{{ t.pct_of_nav|pct0 }}</td>
+      <td class="reason">{{ t.reason }}</td>
+      <td class="quote">“{{ t.quote }}” <a href="{{ t.url }}" target="_blank" rel="noopener noreferrer">link ↗</a></td>
+      <td>{{ t.source }}</td><td class="num">{{ t.trust_weight }}</td>
+      <td><span class="pill {{ t.status }}">{{ t.status }}</span></td>
+      <td class="num {{ (t.pnl or 0)|signclass }}">{% if t.status=='closed' %}{{ t.pnl|money2 }}{% else %}—{% endif %}</td></tr>
+  {% else %}<tr><td colspan="9" class="muted">No trades yet.</td></tr>{% endfor %}
+  </tbody>
+</table></div>
+
+<div class="grid2">
+  <div>
+    <h2>Notable gate rejections</h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Symbol</th><th>Codes</th><th>Detail</th></tr></thead>
+      <tbody>
+      {% for r in rejections %}
+        <tr><td class="sym">{{ r.symbol }}</td>
+          <td class="codes">{{ r.codes|join(', ') }}</td>
+          <td class="muted">{{ r.detail }}</td></tr>
+      {% else %}<tr><td colspan="3" class="muted">None.</td></tr>{% endfor %}
+      </tbody>
+    </table></div>
+  </div>
+  <div>
+    <h2>Source registry &amp; trust</h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Source</th><th>Type</th><th class="num">n</th>
+        <th class="num">W/L</th><th>Weight</th></tr></thead>
+      <tbody>
+      {% for s in trust %}
+        <tr><td class="sym">{{ s.source }}</td><td>{{ s.type }}</td>
+          <td class="num">{{ s.n }}</td><td class="num">{{ s.wins }}/{{ s.losses }}</td>
+          <td><div class="trustbar"><i style="width:{{ (s.weight*100)|round(0) }}%"></i></div>
+            <span class="muted" style="font-size:12px">{{ s.weight }}</span></td></tr>
+      {% else %}<tr><td colspan="5" class="muted">Priors only — no closed trades yet.</td></tr>{% endfor %}
+      </tbody>
+    </table></div>
+  </div>
+</div>
+
+<div class="grid2">
+  <div>
+    <h2>Conditions timeline</h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th>v</th><th>Applied</th><th>Notes</th></tr></thead>
+      <tbody>
+      {% for c in conditions %}
+        <tr><td class="num">{{ c.version }}</td>
+          <td class="mono" style="font-size:12px">{{ c.applied }}</td>
+          <td class="muted">{{ c.notes|join('; ') }}</td></tr>
+      {% else %}<tr><td colspan="3" class="muted">Defaults in force; no changes received.</td></tr>{% endfor %}
+      </tbody>
+    </table></div>
+  </div>
+  <div>
+    <h2>Email log &amp; job health</h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th>From</th><th>Auth</th><th>Action</th></tr></thead>
+      <tbody>
+      {% for e in emails %}
+        <tr><td>{{ e.from }}</td>
+          <td>{% if e.verified %}<span class="badge ok">verified</span>{% else %}<span class="badge bad">ignored</span>{% endif %}</td>
+          <td class="muted">{{ e.action }}</td></tr>
+      {% else %}<tr><td colspan="3" class="muted">No email received.</td></tr>{% endfor %}
+      </tbody>
+    </table></div>
+    <div class="tablewrap" style="margin-top:14px"><table>
+      <thead><tr><th>Job</th><th>Last success</th><th>Status</th></tr></thead>
+      <tbody>
+      {% for j in jobs %}
+        <tr><td class="sym">{{ j.job }}</td><td class="muted">{{ j.last_success }}</td>
+          <td>{% if j.status=='ok' %}<span class="badge ok">ok</span>{% else %}<span class="badge bad">{{ j.status }}</span>{% endif %}</td></tr>
+      {% else %}<tr><td colspan="3" class="muted">No runs yet.</td></tr>{% endfor %}
+      </tbody>
+    </table></div>
+  </div>
+</div>
+{% endblock %}

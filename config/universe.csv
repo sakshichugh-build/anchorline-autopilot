@@ -1,0 +1,49 @@
+symbol,name,sector
+AAPL,Apple Inc,Technology
+MSFT,Microsoft Corp,Technology
+NVDA,NVIDIA Corp,Technology
+GOOGL,Alphabet Inc,Communication Services
+AMZN,Amazon.com Inc,Consumer Discretionary
+META,Meta Platforms Inc,Communication Services
+TSLA,Tesla Inc,Consumer Discretionary
+AVGO,Broadcom Inc,Technology
+AMD,Advanced Micro Devices,Technology
+NFLX,Netflix Inc,Communication Services
+CRM,Salesforce Inc,Technology
+ORCL,Oracle Corp,Technology
+ADBE,Adobe Inc,Technology
+QCOM,Qualcomm Inc,Technology
+INTC,Intel Corp,Technology
+CSCO,Cisco Systems Inc,Technology
+TXN,Texas Instruments,Technology
+MU,Micron Technology,Technology
+PLTR,Palantir Technologies,Technology
+UBER,Uber Technologies,Technology
+JPM,JPMorgan Chase & Co,Financials
+BAC,Bank of America Corp,Financials
+WFC,Wells Fargo & Co,Financials
+GS,Goldman Sachs Group,Financials
+MS,Morgan Stanley,Financials
+V,Visa Inc,Financials
+MA,Mastercard Inc,Financials
+UNH,UnitedHealth Group,Health Care
+JNJ,Johnson & Johnson,Health Care
+LLY,Eli Lilly & Co,Health Care
+PFE,Pfizer Inc,Health Care
+ABBV,AbbVie Inc,Health Care
+MRK,Merck & Co,Health Care
+XOM,Exxon Mobil Corp,Energy
+CVX,Chevron Corp,Energy
+COP,ConocoPhillips,Energy
+WMT,Walmart Inc,Consumer Staples
+COST,Costco Wholesale,Consumer Staples
+PG,Procter & Gamble,Consumer Staples
+KO,Coca-Cola Co,Consumer Staples
+PEP,PepsiCo Inc,Consumer Staples
+HD,Home Depot Inc,Consumer Discretionary
+MCD,McDonald's Corp,Consumer Discretionary
+NKE,Nike Inc,Consumer Discretionary
+DIS,Walt Disney Co,Communication Services
+BA,Boeing Co,Industrials
+CAT,Caterpillar Inc,Industrials
+GE,GE Aerospace,Industrials

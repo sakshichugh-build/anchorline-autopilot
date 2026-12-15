@@ -1,0 +1,6 @@
+{"symbol": "TSLA", "codes": ["CHASING"], "detail": "price already +8.1% since publication"}
+{"symbol": "META", "codes": ["LOW_CONFIDENCE"], "detail": "single low-trust source, 0.42"}
+{"symbol": "INTC", "codes": ["SPREAD_TOO_WIDE"], "detail": "IEX spread 1.9% > 1.5%"}
+{"symbol": "PFE", "codes": ["NEWS_TOO_OLD"], "detail": "published 31h ago, not a filing"}
+{"symbol": "XOM", "codes": ["THEME_CONCENTRATION"], "detail": "already 2 energy positions"}
+{"symbol": "AAPL", "codes": ["DUPLICATE_RECENT"], "detail": "exited within 1 trading day"}

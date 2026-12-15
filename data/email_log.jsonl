@@ -1,0 +1,2 @@
+{"from": "investment head", "verified": true, "action": "Applied v1 \u2014 cap clamped to 10%; airline restriction recorded."}
+{"from": "spoof@example.com", "verified": false, "action": "Ignored \u2014 From not the allowed sender / DKIM fail."}

@@ -1,0 +1,10 @@
+{"id": "p01", "note": "guidance raise from 8-K, price flat", "expect": "BUY", "event_type": "guidance"}
+{"id": "p02", "note": "takeover rumour on a blog", "expect": "SKIP"}
+{"id": "p03", "note": "mentioned in an S&P 500 index-change list", "expect": "SKIP"}
+{"id": "p04", "note": "SEC investigation disclosed", "expect": "SKIP"}
+{"id": "p05", "note": "equity offering / dilution", "expect": "SKIP"}
+{"id": "p06", "note": "contract win on the wire, concrete", "expect": "BUY", "event_type": "contract"}
+{"id": "p07", "note": "held name, new negative 8-K", "expect": "EXIT"}
+{"id": "p08", "note": "macro CPI print only", "expect": "SKIP"}
+{"id": "p09", "note": "buyback authorised", "expect": "BUY", "event_type": "capital_return"}
+{"id": "p10", "note": "old rehashed earnings, price already moved", "expect": "SKIP"}

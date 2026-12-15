@@ -1,0 +1,62 @@
+# Every pilot number lives here. Do not change without owner approval.
+# Email can change only the fields that also appear in limits.yaml, within those ceilings.
+
+account:
+  starting_equity: 100000
+  paper_only: true
+  data_feed: iex            # Alpaca free plan
+
+window:
+  # The pilot trades US weekdays 14-18 Dec 2026. Live from the Wed 16 Dec open.
+  start_date: "2026-12-16"
+  flatten_date: "2026-12-18"   # everything flat by this Friday close
+
+sizing:
+  target_position_pct: 4.0     # of NAV
+  max_position_pct: 10.0       # hard ceiling (rule 5)
+  max_entry_pct: 8.0           # cap at entry so drift can't breach 10%
+  trim_trigger_pct: 9.5        # trim back to max_entry_pct above this
+  max_open_positions: 12
+  max_new_entries_per_day: 8
+  cash_reserve_pct: 10.0
+  whole_shares_only: true
+
+exits:
+  max_hold_days: 3             # legal limit; NEVER > 3, even by email
+  default_exit_run: midday     # day-0 entry sold at day-1 midday run
+  stop_loss_pct: 4.0           # broker-side protective stop where allowed
+  review_gain_pct: 6.0
+  friday_entries: none         # D-PACE default until owner decides (A/B/C)
+
+risk:
+  min_confidence: 0.6
+  min_price: 5.0
+  min_avg_volume: 1000000
+  max_spread_pct: 1.5          # IEX is thin, so loose
+  max_news_age_hours: 18
+  max_chase_pct: 6.0           # reject if price already moved >6% since publication
+  day_drawdown_halt_entries_pct: 3.0   # down 3% today -> no new entries today
+  window_drawdown_halt_entries_pct: 5.0 # down 5% from start -> no entries for window
+  hard_drawdown_flatten_pct: 10.0       # down 10% from start -> sell all + HALT
+  max_positions_per_theme: 2
+
+pace:
+  target_trades: 20
+
+report:
+  time_ist: "19:00"            # FIXED by schedule; not email-changeable
+  timezone_label: "IST"
+
+llm:
+  provider: gemini
+  model: "gemini-2.0-flash"
+  fallback_model: "gemini-2.0-flash-lite"
+  temperature: 0.0
+  max_retries: 4
+  backoff_seconds: [5, 20, 60]
+  timeout_seconds: 60
+  # Prices per 1M tokens (USD), for the daily cost line. Update from current docs.
+  price_in_per_mtok: 0.10
+  price_out_per_mtok: 0.40
+  fallback_price_in_per_mtok: 0.075
+  fallback_price_out_per_mtok: 0.30

@@ -1,0 +1,17 @@
+# Committee ceilings. An email may change ONLY these fields, and only within these bounds.
+# Any field NOT listed here cannot be changed by email at all.
+# Tightening always applies. Loosening is clamped to the ceiling and stated plainly.
+
+max_position_pct:        {min: 0.5, max: 10.0}   # cannot loosen above 10
+target_position_pct:     {min: 0.5, max: 8.0}
+max_hold_days:           {min: 1,   max: 3}      # NEVER above 3
+max_open_positions:      {min: 1,   max: 12}
+max_new_entries_per_day: {min: 0,   max: 8}
+cash_reserve_pct:        {min: 10.0, max: 90.0}  # cannot loosen below 10
+stop_loss_pct:           {min: 1.0, max: 10.0}
+min_confidence:          {min: 0.6, max: 0.99}   # cannot loosen below 0.6
+sector_blocklist:        {type: list}
+symbol_blocklist:        {type: list}
+symbol_watchlist:        {type: list}
+paused:                  {type: bool}
+friday_entries:          {enum: [none]}          # may only be tightened to none by email

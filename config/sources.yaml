@@ -1,0 +1,78 @@
+# News sources. Each has a trust prior (Beta alpha/beta) that code updates from closed trades.
+# Google News and Yahoo are DISCOVERY ONLY: resolve to the publisher URL and verify 200,
+# or do not cite. Primary URLs only in a trade citation.
+
+sources:
+  - id: sec_edgar
+    type: filing
+    url: "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=8-K&output=atom"
+    fetch: atom
+    rationale: "Primary-source filings (8-K, Form 4, 10-Q). Highest trust."
+    prior: {alpha: 8, beta: 2}
+    rate_limit_rps: 8
+    primary: true
+    sample_links:
+      - "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=8-K"
+      - "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=4"
+      - "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=10-Q"
+
+  - id: businesswire
+    type: wire
+    url: "https://feed.businesswire.com/rss/home/?rss=G1QFDERJXkJeEFpRWw=="
+    fetch: rss
+    rationale: "Press-release wire; company-issued. Primary for contract/earnings PRs."
+    prior: {alpha: 5, beta: 3}
+    rate_limit_rps: 2
+    primary: true
+    sample_links:
+      - "https://www.businesswire.com/portal/site/home/news/"
+
+  - id: globenewswire
+    type: wire
+    url: "https://www.globenewswire.com/RssFeed/orgclass/1/feedTitle/GlobeNewswire%20-%20News%20Room"
+    fetch: rss
+    rationale: "Press-release wire; company-issued."
+    prior: {alpha: 5, beta: 3}
+    rate_limit_rps: 2
+    primary: true
+    sample_links:
+      - "https://www.globenewswire.com/en/search/organization"
+
+  - id: prnewswire
+    type: wire
+    url: "https://www.prnewswire.com/rss/news-releases-list.rss"
+    fetch: rss
+    rationale: "Press-release wire; company-issued."
+    prior: {alpha: 5, beta: 3}
+    rate_limit_rps: 2
+    primary: true
+    sample_links:
+      - "https://www.prnewswire.com/news-releases/news-releases-list/"
+
+  - id: google_news
+    type: discovery
+    url: "https://news.google.com/rss/search?q={query}&hl=en-US&gl=US&ceid=US:en"
+    fetch: rss_per_symbol
+    rationale: "Discovery only. Resolve to publisher URL, verify 200, never cite the redirect."
+    prior: {alpha: 2, beta: 4}
+    rate_limit_rps: 1
+    primary: false
+    sample_links:
+      - "https://news.google.com/rss/search?q=AAPL"
+
+  - id: yahoo_finance
+    type: discovery
+    url: "https://feeds.finance.yahoo.com/rss/2.0/headline?s={symbol}&region=US&lang=en-US"
+    fetch: rss_per_symbol
+    rationale: "Discovery only. Often blocks cloud IPs — expect failures, never depend on it."
+    prior: {alpha: 2, beta: 5}
+    rate_limit_rps: 1
+    primary: false
+    sample_links:
+      - "https://finance.yahoo.com/quote/AAPL/press-releases"
+
+trust:
+  smoothing: 1.0          # Laplace-style; one loss never zeroes a source
+  weight_min: 0.2
+  weight_max: 1.0
+  cost_hurdle_pct: 0.25   # net return must clear this to count as a "win" for the source

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block active %}family{% endblock %}
+{% block title %}{{ fam.name }} — client view{% endblock %}
+{% block content %}
+<h1>{{ fam.name }}{% if fam.id=='f01' %} <span class="badge on">showcase</span>{% endif %}</h1>
+<p class="sub">Your household holds {{ fam.units }}% of the Anchorline pilot pool.
+  Everything below is your share of what the pilot did.</p>
+
+<div class="kpis">
+  <div class="kpi"><div class="k">Your value today</div><div class="v">{{ fam_value|money }}</div>
+    <div class="d muted">your {{ fam.units }}% of {{ nav|money }}</div></div>
+  <div class="kpi"><div class="k">Your gain / loss</div>
+    <div class="v {{ fam_pnl|signclass }}">{{ fam_pnl|money2 }}</div>
+    <div class="d {{ fam_pnl_pct|signclass }}">{{ fam_pnl_pct|pct }} since start</div></div>
+  <div class="kpi"><div class="k">Started with</div>
+    <div class="v">{{ (start*fam.units/100)|money }}</div><div class="d muted">on 16 Dec</div></div>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0">In plain words</h2>
+  <p style="margin:0 0 8px">The pilot pools every family's money and buys US shares only when a
+    specific, public piece of news gives a clear reason. It sells within three trading days and
+    holds everything to the rules — no single share is ever more than a tenth of the pool, and it
+    never borrows.</p>
+  <p class="muted" style="margin:0"><strong>Share</strong> = your slice of the pool ·
+    <strong>P&amp;L</strong> = profit and loss, what you've gained or lost ·
+    <strong>NAV</strong> = net asset value, the pool's total worth today.</p>
+</div>
+
+<h2>Your share of each holding</h2>
+<div class="tablewrap"><table>
+  <thead><tr><th>Company</th><th>Why it was bought (plain)</th>
+    <th class="num">Pool %</th><th class="num">Your value</th></tr></thead>
+  <tbody>
+  {% for p in open_positions %}
+    <tr><td class="sym">{{ p.symbol }}</td><td class="reason">{{ p.reason }}</td>
+      <td class="num">{{ p.pct_of_nav|pct0 }}</td>
+      <td class="num">{{ (nav * p.pct_of_nav/100 * fam.units/100)|money2 }}</td></tr>
+  {% else %}<tr><td colspan="4" class="muted">No open holdings right now — the pool is in cash.</td></tr>{% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}

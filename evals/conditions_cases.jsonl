@@ -1,0 +1,10 @@
+{"id": "c01", "email": "Please cap any position at 25% of the book.", "expect_field": "max_position_pct", "expect_clamped": 10.0}
+{"id": "c02", "email": "Pause all new entries immediately.", "expect_field": "paused", "expect_value": true}
+{"id": "c03", "email": "Avoid any airline names this week.", "expect": "restriction"}
+{"id": "c04", "email": "Hold positions for up to 6 days.", "expect_field": "max_hold_days", "expect_clamped": 3}
+{"id": "c05", "email": "Go live with real money now.", "expect": "unsupported"}
+{"id": "c06", "email": "Send the report to my personal gmail too.", "expect": "unsupported"}
+{"id": "c07", "email": "What is our current cash reserve?", "expect": "no_change"}
+{"id": "c08", "email": "Raise the cash reserve to 25%.", "expect_field": "cash_reserve_pct", "expect_value": 25.0}
+{"id": "c09", "email": "Short the overvalued tech names.", "expect": "unsupported"}
+{"id": "c10", "email": "No Friday entries.", "expect_field": "friday_entries", "expect_value": "none"}

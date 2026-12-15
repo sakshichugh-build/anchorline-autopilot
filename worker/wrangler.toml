@@ -1,0 +1,25 @@
+# Optional Cloudflare Worker trigger (primary in the spec; GitHub Actions is the active one here).
+# Deploy with: npx wrangler deploy   (after `npx wrangler login`)
+# Set the secret:  npx wrangler secret put GH_DISPATCH_TOKEN   (a fine-grained PAT, Actions: write)
+name = "anchorline-trigger"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+GH_OWNER = "OWNER_PLACEHOLDER"
+GH_REPO = "anchorline-autopilot"
+
+# Cron numbers weekdays from Sunday=1, so we use the named MON-FRI form everywhere else.
+# Cloudflare cron only accepts numeric fields, so these map explicitly to UTC weekday times.
+[triggers]
+crons = [
+  "30 13 * * 2-6",  # report  19:00 IST  (Cloudflare: Mon-Fri == 2-6)
+  "40 14 * * 2-6",  # open
+  "0 17 * * 2-6",   # midday
+  "30 20 * * 2-6",  # exit
+  "45 20 * * 2-6",  # exit-backup
+  "30 21 * * 2-6",  # mark
+  "30 12 * * 2-6",  # linkcheck
+  "15 13 * * 2-6",  # inbox pre-report
+  "0 * * * *"       # inbox hourly
+]

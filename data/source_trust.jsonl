@@ -1,0 +1,6 @@
+{"source": "sec_edgar", "type": "filing", "n": 11, "wins": 8, "losses": 3, "weight": 0.86}
+{"source": "businesswire", "type": "wire", "n": 7, "wins": 4, "losses": 3, "weight": 0.71}
+{"source": "globenewswire", "type": "wire", "n": 5, "wins": 3, "losses": 2, "weight": 0.66}
+{"source": "prnewswire", "type": "wire", "n": 4, "wins": 2, "losses": 2, "weight": 0.64}
+{"source": "google_news", "type": "discovery", "n": 6, "wins": 2, "losses": 4, "weight": 0.38}
+{"source": "yahoo_finance", "type": "discovery", "n": 2, "wins": 0, "losses": 2, "weight": 0.29}

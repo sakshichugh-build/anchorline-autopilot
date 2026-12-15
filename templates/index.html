@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block active %}overview{% endblock %}
+{% block title %}Anchorline Autopilot — overview{% endblock %}
+{% block content %}
+<h1>Pilot overview</h1>
+<p class="sub">Autonomous, news-driven US-equity pilot on an Alpaca paper account · trading window 16–18 Dec 2026</p>
+
+<div class="kpis">
+  <div class="kpi"><div class="k">NAV</div><div class="v">{{ nav|money }}</div>
+    <div class="d {{ day_change|signclass }}">{{ day_change|pct }} today</div></div>
+  <div class="kpi"><div class="k">Total return</div>
+    <div class="v {{ total_return|signclass }}">{{ total_return|pct }}</div>
+    <div class="d muted">from {{ start|money }}</div></div>
+  <div class="kpi"><div class="k">vs SPY</div>
+    <div class="v {{ vs_spy|signclass }}">{{ vs_spy|pct }}</div>
+    <div class="d muted">same window</div></div>
+  <div class="kpi"><div class="k">Completed trades</div>
+    <div class="v">{{ completed }}<span class="muted" style="font-size:16px">/{{ target }}</span></div>
+    <div class="d muted">win rate {{ win_rate|pct0 }}</div></div>
+  <div class="kpi"><div class="k">Cost to run</div>
+    <div class="v">{{ running_cost|money2 }}</div><div class="d muted">cumulative</div></div>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0">Portfolio vs SPY</h2>
+  {{ chart|safe }}
+  <div class="legend"><span><i class="n"></i>Portfolio</span><span><i class="s"></i>SPY</span></div>
+</div>
+
+<h2>Three views</h2>
+<div class="cards3">
+  <a class="navlink" href="{{ base }}/karthik/"><h3>Investment head →</h3>
+    <p>Every trade, its reason and source link, rejections, source trust, conditions, and the daily cost to run.</p></a>
+  <a class="navlink" href="{{ base }}/family/"><h3>Client family →</h3>
+    <p>Each of the 14 families' pro-rata share in plain language. Iyer Family is the live showcase.</p></a>
+  <a class="navlink" href="{{ base }}/anand/"><h3>Owner →</h3>
+    <p>One screen: equity vs SPY, completed trades, win rate, largest position and today's status.</p></a>
+</div>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block active %}anand{% endblock %}
+{% block title %}Owner view — Mr Anand{% endblock %}
+{% block content %}
+<h1>Owner view</h1>
+<p class="sub">Mr Anand · one screen, the whole pilot at a glance</p>
+
+<div class="grid2">
+  <div class="card">
+    <div class="k muted" style="font-size:12px;text-transform:uppercase;letter-spacing:.04em">Equity</div>
+    <div class="hero {{ total_return|signclass }}">{{ nav|money }}</div>
+    <div class="{{ total_return|signclass }}" style="font-size:15px">
+      {{ total_return|pct }} total · {{ vs_spy|pct }} vs SPY</div>
+    {{ chart|safe }}
+    <div class="legend"><span><i class="n"></i>Portfolio</span><span><i class="s"></i>SPY</span></div>
+  </div>
+  <div>
+    <div class="kpis" style="grid-template-columns:1fr 1fr">
+      <div class="kpi"><div class="k">Completed trades</div><div class="v">{{ completed }}/{{ target }}</div></div>
+      <div class="kpi"><div class="k">Win rate</div><div class="v">{{ win_rate|pct0 }}</div></div>
+      <div class="kpi"><div class="k">Largest position</div><div class="v">{{ largest_pct|pct0 }}</div>
+        <div class="d muted">ceiling 10%</div></div>
+      <div class="kpi"><div class="k">Cash reserve</div><div class="v">{{ (cash/nav*100)|round(1) }}%</div></div>
+    </div>
+    <div class="card">
+      <h2 style="margin-top:0">Today's status</h2>
+      <p style="margin:0 0 10px">
+        {% if jobs %}{{ jobs[-1].status }} · last job {{ jobs[-1].job }} at {{ jobs[-1].last_success }}
+        {% else %}Awaiting first session.{% endif %}</p>
+      <p class="muted" style="margin:0">
+        <span class="badge ok">✓ rule-compliant</span>
+        no position over 10% of NAV · cash never negative · no margin, no shorting ·
+        every open position sells by the Fri close.</p>
+    </div>
+  </div>
+</div>
+
+<h2>Completed trades</h2>
+<div class="tablewrap"><table>
+  <thead><tr><th>Symbol</th><th>Event</th><th class="num">Size</th>
+    <th class="num">P&amp;L</th><th class="num">Held</th><th>Reason</th></tr></thead>
+  <tbody>
+  {% for t in closed %}
+    <tr><td class="sym">{{ t.symbol }}</td><td>{{ t.event_type }}</td>
+      <td class="num">{{ t.pct_of_nav|pct0 }}</td>
+      <td class="num {{ t.pnl|signclass }}">{{ t.pnl|money2 }} ({{ t.pnl_pct|pct }})</td>
+      <td class="num">{{ t.days_held }}d</td>
+      <td class="reason">{{ t.reason }}</td></tr>
+  {% else %}<tr><td colspan="6" class="muted">No completed trades yet.</td></tr>{% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}

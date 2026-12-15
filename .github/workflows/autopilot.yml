@@ -1,0 +1,77 @@
+name: autopilot
+
+# One concurrency group so commits to data/ never race (resilience lesson 11).
+concurrency:
+  group: autopilot-state
+  cancel-in-progress: false
+
+on:
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "report | open | midday | exit | exit-backup | mark | inbox | linkcheck"
+        required: true
+        default: report
+  schedule:
+    # Times are UTC. December is EST (UTC-5). MON-FRI (never the Sunday=1 numeric form).
+    - cron: "30 13 * * MON-FRI"   # report  19:00 IST
+    - cron: "40 14 * * MON-FRI"   # open    09:40 ET
+    - cron: "0 17 * * MON-FRI"    # midday  12:00 ET
+    - cron: "30 20 * * MON-FRI"   # exit    15:30 ET
+    - cron: "45 20 * * MON-FRI"   # exit-backup 15:45 ET
+    - cron: "30 21 * * MON-FRI"   # mark    16:30 ET
+    - cron: "30 12 * * MON-FRI"   # linkcheck
+    - cron: "15 13 * * MON-FRI"   # inbox pre-report
+    - cron: "0 * * * *"           # inbox hourly
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e .
+      - name: Pick job from the triggering schedule
+        id: pick
+        run: |
+          case "${{ github.event.schedule }}" in
+            "30 13 * * MON-FRI") JOB=report ;;
+            "40 14 * * MON-FRI") JOB=open ;;
+            "0 17 * * MON-FRI")  JOB=midday ;;
+            "30 20 * * MON-FRI") JOB=exit ;;
+            "45 20 * * MON-FRI") JOB=exit-backup ;;
+            "30 21 * * MON-FRI") JOB=mark ;;
+            "30 12 * * MON-FRI") JOB=linkcheck ;;
+            "15 13 * * MON-FRI") JOB=inbox ;;
+            "0 * * * *")         JOB=inbox ;;
+            *) JOB="${{ github.event.inputs.job }}" ;;
+          esac
+          echo "job=$JOB" >> "$GITHUB_OUTPUT"
+      - name: Run job (fail-closed inside the app)
+        env:
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_API_SECRET: ${{ secrets.ALPACA_API_SECRET }}
+          ALPACA_ACCOUNT_NUMBER: ${{ secrets.ALPACA_ACCOUNT_NUMBER }}
+          LLM_PROVIDER: ${{ secrets.LLM_PROVIDER }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          BOT_EMAIL: ${{ secrets.BOT_EMAIL }}
+          BOT_EMAIL_APP_PASSWORD: ${{ secrets.BOT_EMAIL_APP_PASSWORD }}
+          REPORT_TO: ${{ secrets.REPORT_TO }}
+          ALLOWED_SENDER: ${{ secrets.ALLOWED_SENDER }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python -m autopilot "${{ steps.pick.outputs.job }}"
+      - name: Rebuild dashboard
+        run: python -m autopilot build-site
+      - name: Commit state back (rebase + retry, never the job)
+        run: |
+          git config user.name "anchorline-bot"
+          git config user.email "anchorline-bot@users.noreply.github.com"
+          git add data/ site/ || true
+          git commit -m "state: ${{ steps.pick.outputs.job }}" || { echo "no changes"; exit 0; }
+          for i in 1 2 3; do
+            git pull --rebase origin ${{ github.ref_name }} && git push && break || sleep 5
+          done
