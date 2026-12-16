@@ -41,6 +41,37 @@ def test_env_is_gitignored():
     assert ".env" in (ROOT / ".gitignore").read_text()
 
 
+# --- data/ is committed to the PUBLIC repo, so the machine-written logs there get their own
+# scan (the source-tree scan above skips data/). Redaction should leave no real address or
+# key; reserved example domains (RFC 2606) are allowed — the seed uses spoof@example.com to
+# show a rejected sender. ---
+EMAIL_PAT = re.compile(r"[A-Za-z0-9._%+\-]+@([A-Za-z0-9.\-]+\.[A-Za-z]{2,})")
+_EXAMPLE_DOMAINS = {"example.com", "example.org", "example.net"}
+
+
+def _data_files():
+    d = ROOT / "data"
+    if d.is_dir():
+        for p in sorted(d.glob("*.jsonl")) + sorted(d.glob("*.json")):
+            yield p
+
+
+def test_no_real_email_in_committed_data():
+    for p in _data_files():
+        for m in EMAIL_PAT.finditer(p.read_text(errors="ignore")):
+            dom = m.group(1).lower()
+            assert dom in _EXAMPLE_DOMAINS or dom.endswith(".example"), \
+                f"real email {m.group(0)} committed in {p}"
+
+
+def test_no_secrets_in_committed_data():
+    for p in _data_files():
+        text = p.read_text(errors="ignore")
+        assert SENDER_NEEDLE not in text, f"sender address in {p}"
+        for pat in KEY_PATTERNS:
+            assert not pat.search(text), f"key-shaped string in {p}"
+
+
 def test_redact_strips_any_email_env_independent():
     """data/ is committed to the public repo, so no address may reach a log — even one that is
     not the configured REPORT_TO/ALLOWED_SENDER (a different recipient, an inbound sender in an
