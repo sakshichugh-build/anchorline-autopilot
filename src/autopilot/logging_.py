@@ -25,6 +25,10 @@ _KEY_PATTERNS = (
     re.compile(r"\b[A-Za-z0-9]{40,}\b"),  # long opaque tokens
 )
 
+# Any email address, env-independent. The logs and the PUBLIC dashboard are built from them,
+# so no address (recipient, allowed sender, or one surfaced in an error) may ever be stored.
+_EMAIL_PATTERN = re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}")
+
 
 def redact(text: str) -> str:
     out = text
@@ -34,6 +38,7 @@ def redact(text: str) -> str:
             out = out.replace(val, "***")
     for pat in _KEY_PATTERNS:
         out = pat.sub("***", out)
+    out = _EMAIL_PATTERN.sub("***", out)
     return out
 
 

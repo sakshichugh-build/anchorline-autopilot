@@ -39,3 +39,18 @@ def test_no_key_shaped_strings_committed():
 
 def test_env_is_gitignored():
     assert ".env" in (ROOT / ".gitignore").read_text()
+
+
+def test_redact_strips_any_email_env_independent():
+    """data/ is committed to the public repo, so no address may reach a log — even one that is
+    not the configured REPORT_TO/ALLOWED_SENDER (a different recipient, an inbound sender in an
+    error). Redaction must not depend on an env var being set."""
+    from autopilot import logging_
+    out = logging_.redact("to=sakshic3@gmail.com from=a.b+x@sub.example.co.uk ok")
+    assert "@" not in out and "gmail" not in out and "example" not in out
+
+
+def test_append_does_not_store_an_email():
+    from autopilot import logging_
+    rec = logging_.append("email_out", {"to": "sakshic3@gmail.com", "subject": "x"})
+    assert rec["to"] == "***"
