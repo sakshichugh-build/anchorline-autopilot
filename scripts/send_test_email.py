@@ -4,7 +4,8 @@ Uses the same send_report() the nightly job uses, so a pass here means the real
 reports will send. Reads BOT_EMAIL / BOT_EMAIL_APP_PASSWORD / REPORT_TO from .env.
 Never prints the password.
 
-    make send-test            # or:  python scripts/send_test_email.py
+    make send-test                               # sends to REPORT_TO from .env
+    python scripts/send_test_email.py you@x.com  # anyone can test: sends to the address given
 """
 from __future__ import annotations
 
@@ -28,6 +29,10 @@ def _load_env() -> None:
 
 def main() -> None:
     _load_env()
+    # Optional recipient so anyone can send themselves a test. We route it through REPORT_TO,
+    # so send_report()'s "only ever REPORT_TO" guarantee (hard rule 11) is never bypassed.
+    if len(sys.argv) > 1 and sys.argv[1].strip():
+        os.environ["REPORT_TO"] = sys.argv[1].strip()
     missing = [k for k in ("BOT_EMAIL", "BOT_EMAIL_APP_PASSWORD", "REPORT_TO")
                if not os.environ.get(k, "").strip()]
     if missing:
