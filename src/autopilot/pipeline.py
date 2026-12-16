@@ -6,6 +6,7 @@ key or a provider outage fails closed rather than crashing the required exits.
 """
 from __future__ import annotations
 
+import os
 from datetime import date, datetime
 
 from . import conditions, dashboard, logging_, market, state
@@ -13,6 +14,24 @@ from .config import load_pilot, load_sources, load_universe
 from .risk.gate import GateContext, Proposal, gate_entry
 
 TRADING = {"open", "midday", "exit", "exit-backup"}
+
+# Secrets a job needs before it can do anything real. When they are simply ABSENT the system
+# is pre-go-live: that is "unconfigured" (log it, exit cleanly), never a failure — otherwise
+# every scheduled slot emails an error until the owner adds secrets, and a genuine live error
+# would look no different. Alpaca keys (not the pin) gate the broker jobs on purpose: keys set
+# but ALPACA_ACCOUNT_NUMBER missing still falls through to the loud fail-closed PaperAccountError.
+_REQUIRES: dict[str, tuple[str, ...]] = {
+    "open": ("ALPACA_API_KEY", "ALPACA_API_SECRET"),
+    "midday": ("ALPACA_API_KEY", "ALPACA_API_SECRET"),
+    "exit": ("ALPACA_API_KEY", "ALPACA_API_SECRET"),
+    "exit-backup": ("ALPACA_API_KEY", "ALPACA_API_SECRET"),
+    "report": ("BOT_EMAIL", "BOT_EMAIL_APP_PASSWORD", "REPORT_TO"),
+    "inbox": ("BOT_EMAIL", "BOT_EMAIL_APP_PASSWORD", "ALLOWED_SENDER"),
+}
+
+
+def _missing_secrets(job: str) -> list[str]:
+    return [k for k in _REQUIRES.get(job, ()) if not os.environ.get(k, "").strip()]
 
 
 def _log_error(job: str, reason: str) -> None:
@@ -24,6 +43,14 @@ def run(job: str, now: datetime | None = None) -> dict:
     rid = state.run_id(job, now)
     if state.already_ran(rid):
         return {"run_id": rid, "skipped": "already ran"}
+
+    missing = _missing_secrets(job)
+    if missing:
+        # Not configured yet (pre-go-live). Log and exit cleanly; do NOT record the run, so the
+        # slot still executes once the owner adds secrets. Not a failure, not degraded.
+        logging_.append("events", {"level": "info", "job": job,
+                                    "reason": "not configured: " + ", ".join(missing)})
+        return {"run_id": rid, "unconfigured": True, "missing": missing}
 
     if state.halt_present() and job in TRADING and job not in {"exit", "exit-backup"}:
         _log_error(job, f"HALT present: {state.halt_reason()}")
