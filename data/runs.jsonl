@@ -1,3 +1,4 @@
 {"run_id": "2026-12-16-mark", "job": "mark", "status": "done", "note": "", "ts": "2026-12-16T09:36:12.289947+00:00"}
 {"run_id": "2026-12-16-report", "job": "report", "status": "done", "note": "", "ts": "2026-12-16T14:20:22.021114+00:00"}
 {"run_id": "2026-12-16-inbox", "job": "inbox", "status": "done", "note": "", "ts": "2026-12-16T18:28:34.885979+00:00"}
+{"run_id": "2026-12-16-linkcheck", "job": "linkcheck", "status": "done", "note": "", "ts": "2026-12-16T21:18:08.655081+00:00"}
