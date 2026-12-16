@@ -49,8 +49,8 @@ report:
 
 llm:
   provider: gemini
-  model: "gemini-2.0-flash"
-  fallback_model: "gemini-2.0-flash-lite"
+  model: "gemini-3.5-flash"
+  fallback_model: "gemini-3.5-flash-lite"
   temperature: 0.0
   max_retries: 4
   backoff_seconds: [5, 20, 60]
