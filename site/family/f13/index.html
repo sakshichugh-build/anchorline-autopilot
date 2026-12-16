@@ -6,58 +6,75 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mahadevan Family — client view</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../assets/style.css">
 </head>
 <body>
-<header class="topbar">
-  <div class="wrap">
-    <a class="brand" href="../../index.html">
-      <span class="mark">◈</span> Anchorline <span class="muted">Autopilot</span>
+<div class="app">
+  <aside class="sidebar">
+    <a class="brand" href="../../index.html" aria-label="Anchorline Autopilot home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="4" r="2"/><line x1="12" y1="6" x2="12" y2="21"/>
+        <path d="M5 13a7 7 0 0 0 14 0"/><line x1="4" y1="13" x2="6" y2="13"/>
+        <line x1="18" y1="13" x2="20" y2="13"/><line x1="9.2" y1="9" x2="14.8" y2="9"/>
+      </svg>
+      <span>Anchorline <span class="b2">Autopilot</span></span>
     </a>
-    <div class="asof">
-      as of 2026-12-17 17:05 UTC
+    <div class="scope">Alpaca paper pool · $100k start</div>
+    
+    <div class="sample-chip">Sample data, seeded for layout until go-live.</div>
+    
+    <nav class="nav">
+      <a href="../../index.html" class="">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Overview</a>
+      <a href="../../karthik/" class="">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="3.5" cy="6" r="1.2"/><circle cx="3.5" cy="12" r="1.2"/><circle cx="3.5" cy="18" r="1.2"/></svg>
+        Investment head</a>
+      <a href="../../family/" class="on" aria-current=page>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><path d="M16 5.5a3 3 0 0 1 0 5.6"/><path d="M17 14.5a5.5 5.5 0 0 1 3.5 5.5"/></svg>
+        Client family</a>
+      <a href="../../anand/" class="">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+        Owner</a>
+    </nav>
+    <div class="side-foot">
+      <div>Updated <span class="asof">2026-12-17 17:05 UTC</span></div>
       
+      <div class="note"><span class="paper">Alpaca paper account.</span> Not investment advice,
+        a learning exercise. Public, read-only.</div>
     </div>
+  </aside>
+
+  <main class="canvas">
+<div class="titlerow">
+  <div>
+    <h1>Mahadevan Family</h1>
+    <p class="sub">Your household holds 5.0% of the Anchorline pilot pool.
+      Everything below is your share of what the pilot did.</p>
   </div>
-  <nav class="tabs wrap">
-    <a href="../../index.html" class="">Overview</a>
-    <a href="../../karthik/" class="">Investment head</a>
-    <a href="../../family/" class="on">Client family</a>
-    <a href="../../anand/" class="">Owner</a>
-  </nav>
-</header>
-
-
-<div class="banner sample wrap-full"><div class="wrap">
-  <strong>Sample data.</strong> Awaiting go-live — these figures are seeded for layout.
-  Live Alpaca paper trades replace them automatically once the owner sets the keys.
-</div></div>
-
-
-<main class="wrap">
-<h1>Mahadevan Family</h1>
-<p class="sub">Your household holds 5.0% of the Anchorline pilot pool.
-  Everything below is your share of what the pilot did.</p>
+  <div class="freshness">16–18 Dec 2026</div>
+</div>
 
 <div class="kpis">
-  <div class="kpi"><div class="k">Your value today</div><div class="v">$5,059</div>
-    <div class="d muted">your 5.0% of $101,180</div></div>
+  <div class="kpi lead"><div class="k">Your value today</div><div class="v">$5,059</div>
+    <div class="d muted">5.0% of $101,180</div></div>
   <div class="kpi"><div class="k">Your gain / loss</div>
-    <div class="v pos">$59.00</div>
+    <div class="v pos">+$59.00</div>
     <div class="d pos">+1.18% since start</div></div>
   <div class="kpi"><div class="k">Started with</div>
     <div class="v">$5,000</div><div class="d muted">on 16 Dec</div></div>
 </div>
 
-<div class="card">
-  <h2 style="margin-top:0">In plain words</h2>
-  <p style="margin:0 0 8px">The pilot pools every family's money and buys US shares only when a
-    specific, public piece of news gives a clear reason. It sells within three trading days and
-    holds everything to the rules — no single share is ever more than a tenth of the pool, and it
-    never borrows.</p>
-  <p class="muted" style="margin:0"><strong>Share</strong> = your slice of the pool ·
-    <strong>P&amp;L</strong> = profit and loss, what you've gained or lost ·
-    <strong>NAV</strong> = net asset value, the pool's total worth today.</p>
+<div class="well">
+  The pilot pools every family's money and buys US shares only when a specific, public piece of
+  news gives a clear reason. It sells within three trading days and holds to the rules. No single
+  share ever exceeds a tenth of the pool, and it never borrows.
+  <div class="defs"><strong>Share:</strong> your slice of the pool ·
+    <strong>P&amp;L:</strong> profit and loss, what you've gained or lost ·
+    <strong>NAV:</strong> net asset value, the pool's total worth today.</div>
 </div>
 
 <h2>Your share of each holding</h2>
@@ -89,10 +106,7 @@
   </tbody>
 </table></div>
 </main>
-
-<footer class="foot"><div class="wrap">
-  Anchorline Capital pilot · Alpaca <strong>paper</strong> account · not investment advice,
-  a learning exercise. Public, read-only; production would add authentication.
-</div></footer>
+</div>
+<script src="../../assets/app.js" defer></script>
 </body>
 </html>

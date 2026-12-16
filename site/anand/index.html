@@ -6,154 +6,182 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Owner view — Mr Anand</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
-<header class="topbar">
-  <div class="wrap">
-    <a class="brand" href="../index.html">
-      <span class="mark">◈</span> Anchorline <span class="muted">Autopilot</span>
+<div class="app">
+  <aside class="sidebar">
+    <a class="brand" href="../index.html" aria-label="Anchorline Autopilot home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="4" r="2"/><line x1="12" y1="6" x2="12" y2="21"/>
+        <path d="M5 13a7 7 0 0 0 14 0"/><line x1="4" y1="13" x2="6" y2="13"/>
+        <line x1="18" y1="13" x2="20" y2="13"/><line x1="9.2" y1="9" x2="14.8" y2="9"/>
+      </svg>
+      <span>Anchorline <span class="b2">Autopilot</span></span>
     </a>
-    <div class="asof">
-      as of 2026-12-17 17:05 UTC
+    <div class="scope">Alpaca paper pool · $100k start</div>
+    
+    <div class="sample-chip">Sample data, seeded for layout until go-live.</div>
+    
+    <nav class="nav">
+      <a href="../index.html" class="">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Overview</a>
+      <a href="../karthik/" class="">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="3.5" cy="6" r="1.2"/><circle cx="3.5" cy="12" r="1.2"/><circle cx="3.5" cy="18" r="1.2"/></svg>
+        Investment head</a>
+      <a href="../family/" class="">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><path d="M16 5.5a3 3 0 0 1 0 5.6"/><path d="M17 14.5a5.5 5.5 0 0 1 3.5 5.5"/></svg>
+        Client family</a>
+      <a href="../anand/" class="on" aria-current=page>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+        Owner</a>
+    </nav>
+    <div class="side-foot">
+      <div>Updated <span class="asof">2026-12-17 17:05 UTC</span></div>
       
+      <div class="note"><span class="paper">Alpaca paper account.</span> Not investment advice,
+        a learning exercise. Public, read-only.</div>
     </div>
-  </div>
-  <nav class="tabs wrap">
-    <a href="../index.html" class="">Overview</a>
-    <a href="../karthik/" class="">Investment head</a>
-    <a href="../family/" class="">Client family</a>
-    <a href="../anand/" class="on">Owner</a>
-  </nav>
-</header>
+  </aside>
 
-
-<div class="banner sample wrap-full"><div class="wrap">
-  <strong>Sample data.</strong> Awaiting go-live — these figures are seeded for layout.
-  Live Alpaca paper trades replace them automatically once the owner sets the keys.
-</div></div>
-
-
-<main class="wrap">
-<h1>Owner view</h1>
-<p class="sub">Mr Anand · one screen, the whole pilot at a glance</p>
-
-<div class="grid2">
-  <div class="card">
-    <div class="k muted" style="font-size:12px;text-transform:uppercase;letter-spacing:.04em">Equity</div>
-    <div class="hero pos">$101,180</div>
-    <div class="pos" style="font-size:15px">
-      +1.18% total · +0.78% vs SPY</div>
-    <svg viewBox="0 0 720 240" class="navchart" role="img"
-      aria-label="Portfolio value versus SPY, rebased to 100">
-  <line x1="32" y1="139.2" x2="688" y2="139.2" class="grid"/>
-  <polyline points="32.0,121.9 688.0,111.6" class="line-spy"/>
-  <polyline points="32.0,139.2 688.0,100.8" class="line-nav"/>
-  <text x="32" y="20" class="axis">rebased to 100</text>
-  <text x="32" y="230" class="axis" text-anchor="middle">12-16</text><text x="688" y="230" class="axis" text-anchor="middle">12-17</text>
-</svg>
-    <div class="legend"><span><i class="n"></i>Portfolio</span><span><i class="s"></i>SPY</span></div>
-  </div>
+  <main class="canvas">
+<div class="titlerow">
   <div>
-    <div class="kpis" style="grid-template-columns:1fr 1fr">
-      <div class="kpi"><div class="k">Completed trades</div><div class="v">11/20</div></div>
-      <div class="kpi"><div class="k">Win rate</div><div class="v">81.8%</div></div>
-      <div class="kpi"><div class="k">Largest position</div><div class="v">4.0%</div>
-        <div class="d muted">ceiling 10%</div></div>
-      <div class="kpi"><div class="k">Cash reserve</div><div class="v">58.2%</div></div>
-    </div>
-    <div class="card">
-      <h2 style="margin-top:0">Today's status</h2>
-      <p style="margin:0 0 10px">
-        ok · last job mark at 2026-12-16 21:30
-        </p>
-      <p class="muted" style="margin:0">
-        <span class="badge ok">✓ rule-compliant</span>
-        no position over 10% of NAV · cash never negative · no margin, no shorting ·
-        every open position sells by the Fri close.</p>
+    <h1>Owner</h1>
+    <p class="sub">Mr Anand · the whole pilot on one screen.
+      +$1,180 above the $100,000 anchor, +0.78% versus SPY.</p>
+  </div>
+  <div class="freshness">16–18 Dec 2026</div>
+</div>
+
+<div class="kpis">
+  <div class="kpi lead"><div class="k">Equity (NAV)</div><div class="v">$101,180</div>
+    <div class="d pos">+1.18% total</div></div>
+  <div class="kpi"><div class="k">Win rate</div><div class="v">81.8%</div>
+    <div class="d muted">11 of 20 trades</div></div>
+  <div class="kpi"><div class="k">Largest position</div><div class="v">4.0%</div>
+    <div class="d muted">ceiling 10%</div></div>
+  <div class="kpi"><div class="k">Cash reserve</div><div class="v">58.2<span class="u">%</span></div>
+    <div class="d muted">floor 10%</div></div>
+</div>
+
+<div class="row-main">
+  <div class="card chartwrap">
+    <div class="card-head"><h2>Equity vs SPY</h2><span class="period">since the $100k start</span></div>
+    <svg viewBox="0 0 660 158" class="navchart" role="img"
+      aria-label="Portfolio value versus SPY since the $100,000 start, both as percent.">
+  <line x1="44" y1="132.0" x2="600" y2="132.0" class="grid"/><text x="36" y="136.0" class="tick" text-anchor="end">100</text><line x1="44" y1="94.0" x2="600" y2="94.0" class="grid"/><text x="36" y="98.0" class="tick" text-anchor="end">100.5</text><line x1="44" y1="56.0" x2="600" y2="56.0" class="grid"/><text x="36" y="60.0" class="tick" text-anchor="end">101</text><line x1="44" y1="18.0" x2="600" y2="18.0" class="grid"/><text x="36" y="22.0" class="tick" text-anchor="end">101.5</text>
+  <line x1="44" y1="132.0" x2="600" y2="132.0" class="anchor"/>
+  <text x="44" y="126.0" class="anchor-lab">anchor · $100,000 start</text>
+  <polyline points="44.0,113.0 600.0,101.6" class="line-spy"/>
+  <polyline points="44.0,84.9 600.0,42.3" class="line-nav"/>
+  <circle cx="44.0" cy="113.0" r="2.5" class="pt-spy"/><circle cx="600.0" cy="101.6" r="2.5" class="pt-spy"/><circle cx="44.0" cy="84.9" r="4" class="pt" tabindex="0" role="button" data-date="2026-12-16" data-nav="$100,620" data-spy="+0.25%" aria-label="2026-12-16: portfolio $100,620, SPY +0.25%"></circle><circle cx="600.0" cy="42.3" r="4" class="pt" tabindex="0" role="button" data-date="2026-12-17" data-nav="$101,180" data-spy="+0.40%" aria-label="2026-12-17: portfolio $101,180, SPY +0.40%"></circle>
+  <text x="608" y="46.3" class="endlab nav">+1.18%</text>
+  <text x="608" y="105.6" class="endlab spy">+0.40%</text>
+  <text x="44.0" y="148" class="tick" text-anchor="middle">12-16</text><text x="600.0" y="148" class="tick" text-anchor="middle">12-17</text>
+</svg>
+    <div class="chartlegend"><span><i></i>Portfolio</span><span class="s"><i></i>SPY</span></div>
+  </div>
+  <div class="anchored">
+    <div class="lead-fig pos">+$1,180</div>
+    <div class="lead-cap">above the $100,000 anchor</div>
+    <ul class="rules">
+      <li><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+        <span>No position over 10% of NAV <span class="r-val">· max 4.0%</span></span></li>
+      <li><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+        <span>Cash never negative <span class="r-val">· 58.2% in cash</span></span></li>
+      <li><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+        <span>No margin, no shorting <span class="r-val">· long only</span></span></li>
+      <li><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+        <span>Every position sold by the Friday close</span></li>
+    </ul>
+    <div class="flatten">
+      <span class="muted">Last job</span>
+      <span class="d">mark · ok</span>
     </div>
   </div>
 </div>
 
 <h2>Completed trades</h2>
-<div class="tablewrap"><table>
+<div class="tablewrap scroll"><table data-sortable>
   <thead><tr><th>Symbol</th><th>Event</th><th class="num">Size</th>
-    <th class="num">P&amp;L</th><th class="num">Held</th><th>Reason</th></tr></thead>
+    <th class="num">P&amp;L</th><th class="num">Held</th><th class="no-sort">Reason</th></tr></thead>
   <tbody>
   
-    <tr><td class="sym">AAPL</td><td>guidance</td>
+    <tr><td class="sym">AAPL</td><td class="muted">guidance</td>
       <td class="num">4.0%</td>
-      <td class="num pos">$182.00 (+0.45%)</td>
+      <td class="num pos" data-sort="182.0">$182.00 <span class="muted">(+0.45%)</span></td>
       <td class="num">1d</td>
       <td class="reason">FY-guidance raise in company 8-K; price flat since release.</td></tr>
   
-    <tr><td class="sym">MSFT</td><td>contract</td>
+    <tr><td class="sym">MSFT</td><td class="muted">contract</td>
       <td class="num">4.0%</td>
-      <td class="num pos">$240.00 (+0.60%)</td>
+      <td class="num pos" data-sort="240.0">$240.00 <span class="muted">(+0.60%)</span></td>
       <td class="num">1d</td>
       <td class="reason">Multi-year cloud contract win announced on the wire.</td></tr>
   
-    <tr><td class="sym">NVDA</td><td>filing</td>
+    <tr><td class="sym">NVDA</td><td class="muted">filing</td>
       <td class="num">3.8%</td>
-      <td class="num pos">$300.00 (+0.79%)</td>
+      <td class="num pos" data-sort="300.0">$300.00 <span class="muted">(+0.79%)</span></td>
       <td class="num">1d</td>
       <td class="reason">8-K: new data-centre supply agreement, concrete positive effect.</td></tr>
   
-    <tr><td class="sym">JPM</td><td>capital_return</td>
+    <tr><td class="sym">JPM</td><td class="muted">capital_return</td>
       <td class="num">4.0%</td>
-      <td class="num pos">$120.00 (+0.30%)</td>
+      <td class="num pos" data-sort="120.0">$120.00 <span class="muted">(+0.30%)</span></td>
       <td class="num">1d</td>
       <td class="reason">Board authorised a new buyback programme.</td></tr>
   
-    <tr><td class="sym">LLY</td><td>regulatory</td>
+    <tr><td class="sym">LLY</td><td class="muted">regulatory</td>
       <td class="num">3.9%</td>
-      <td class="num pos">$410.00 (+1.05%)</td>
+      <td class="num pos" data-sort="410.0">$410.00 <span class="muted">(+1.05%)</span></td>
       <td class="num">1d</td>
       <td class="reason">Regulatory approval for a new indication.</td></tr>
   
-    <tr><td class="sym">COST</td><td>earnings</td>
+    <tr><td class="sym">COST</td><td class="muted">earnings</td>
       <td class="num">4.0%</td>
-      <td class="num pos">$95.00 (+0.24%)</td>
+      <td class="num pos" data-sort="95.0">$95.00 <span class="muted">(+0.24%)</span></td>
       <td class="num">1d</td>
       <td class="reason">Earnings beat with guidance held.</td></tr>
   
-    <tr><td class="sym">V</td><td>analyst</td>
+    <tr><td class="sym">V</td><td class="muted">analyst</td>
       <td class="num">3.7%</td>
-      <td class="num neg">$-60.00 (-0.16%)</td>
+      <td class="num neg" data-sort="-60.0">$-60.00 <span class="muted">(-0.16%)</span></td>
       <td class="num">1d</td>
       <td class="reason">Named analyst upgrade corroborated by a filing.</td></tr>
   
-    <tr><td class="sym">AVGO</td><td>insider</td>
+    <tr><td class="sym">AVGO</td><td class="muted">insider</td>
       <td class="num">4.0%</td>
-      <td class="num pos">$210.00 (+0.53%)</td>
+      <td class="num pos" data-sort="210.0">$210.00 <span class="muted">(+0.53%)</span></td>
       <td class="num">1d</td>
       <td class="reason">Insider cluster buying disclosed on Form 4.</td></tr>
   
-    <tr><td class="sym">ORCL</td><td>guidance</td>
+    <tr><td class="sym">ORCL</td><td class="muted">guidance</td>
       <td class="num">3.8%</td>
-      <td class="num pos">$140.00 (+0.37%)</td>
+      <td class="num pos" data-sort="140.0">$140.00 <span class="muted">(+0.37%)</span></td>
       <td class="num">1d</td>
       <td class="reason">Guidance raise in the company release.</td></tr>
   
-    <tr><td class="sym">UBER</td><td>contract</td>
+    <tr><td class="sym">UBER</td><td class="muted">contract</td>
       <td class="num">3.6%</td>
-      <td class="num neg">$-40.00 (-0.11%)</td>
+      <td class="num neg" data-sort="-40.0">$-40.00 <span class="muted">(-0.11%)</span></td>
       <td class="num">1d</td>
       <td class="reason">Contract win; concrete, dated, primary source.</td></tr>
   
-    <tr><td class="sym">HD</td><td>capital_return</td>
+    <tr><td class="sym">HD</td><td class="muted">capital_return</td>
       <td class="num">3.9%</td>
-      <td class="num pos">$75.00 (+0.19%)</td>
+      <td class="num pos" data-sort="75.0">$75.00 <span class="muted">(+0.19%)</span></td>
       <td class="num">1d</td>
       <td class="reason">Dividend increase authorised by the board.</td></tr>
   
   </tbody>
 </table></div>
 </main>
-
-<footer class="foot"><div class="wrap">
-  Anchorline Capital pilot · Alpaca <strong>paper</strong> account · not investment advice,
-  a learning exercise. Public, read-only; production would add authentication.
-</div></footer>
+</div>
+<script src="../assets/app.js" defer></script>
 </body>
 </html>

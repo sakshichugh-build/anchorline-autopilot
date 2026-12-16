@@ -6,52 +6,71 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Client families</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
-<header class="topbar">
-  <div class="wrap">
-    <a class="brand" href="../index.html">
-      <span class="mark">◈</span> Anchorline <span class="muted">Autopilot</span>
+<div class="app">
+  <aside class="sidebar">
+    <a class="brand" href="../index.html" aria-label="Anchorline Autopilot home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="4" r="2"/><line x1="12" y1="6" x2="12" y2="21"/>
+        <path d="M5 13a7 7 0 0 0 14 0"/><line x1="4" y1="13" x2="6" y2="13"/>
+        <line x1="18" y1="13" x2="20" y2="13"/><line x1="9.2" y1="9" x2="14.8" y2="9"/>
+      </svg>
+      <span>Anchorline <span class="b2">Autopilot</span></span>
     </a>
-    <div class="asof">
-      as of 2026-12-17 17:05 UTC
+    <div class="scope">Alpaca paper pool · $100k start</div>
+    
+    <div class="sample-chip">Sample data, seeded for layout until go-live.</div>
+    
+    <nav class="nav">
+      <a href="../index.html" class="">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Overview</a>
+      <a href="../karthik/" class="">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="3.5" cy="6" r="1.2"/><circle cx="3.5" cy="12" r="1.2"/><circle cx="3.5" cy="18" r="1.2"/></svg>
+        Investment head</a>
+      <a href="../family/" class="on" aria-current=page>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><path d="M16 5.5a3 3 0 0 1 0 5.6"/><path d="M17 14.5a5.5 5.5 0 0 1 3.5 5.5"/></svg>
+        Client family</a>
+      <a href="../anand/" class="">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+        Owner</a>
+    </nav>
+    <div class="side-foot">
+      <div>Updated <span class="asof">2026-12-17 17:05 UTC</span></div>
       
+      <div class="note"><span class="paper">Alpaca paper account.</span> Not investment advice,
+        a learning exercise. Public, read-only.</div>
     </div>
+  </aside>
+
+  <main class="canvas">
+<div class="titlerow">
+  <div>
+    <h1>Client families</h1>
+    <p class="sub">14 households share the pilot pro-rata. Figures are each family's slice of the
+      $101,180 pool. The Iyer Family is the live showcase.</p>
   </div>
-  <nav class="tabs wrap">
-    <a href="../index.html" class="">Overview</a>
-    <a href="../karthik/" class="">Investment head</a>
-    <a href="../family/" class="on">Client family</a>
-    <a href="../anand/" class="">Owner</a>
-  </nav>
-</header>
+  <div class="freshness">16–18 Dec 2026</div>
+</div>
 
-
-<div class="banner sample wrap-full"><div class="wrap">
-  <strong>Sample data.</strong> Awaiting go-live — these figures are seeded for layout.
-  Live Alpaca paper trades replace them automatically once the owner sets the keys.
-</div></div>
-
-
-<main class="wrap">
-<h1>Client families</h1>
-<p class="sub">14 families share the pilot pro-rata. Figures are each family's slice of the pool.
-  Iyer Family is the live showcase.</p>
-
-<div class="tablewrap"><table>
+<div class="tablewrap"><table data-sortable>
   <thead><tr><th>Family</th><th class="num">Share</th><th class="num">Value</th>
-    <th class="num">P&amp;L</th><th></th></tr></thead>
+    <th class="num">P&amp;L</th><th class="no-sort"></th></tr></thead>
   <tbody>
   
     
     
     <tr><td class="sym">Iyer Family
-        <span class="badge on">showcase</span></td>
+        <span class="pill warn">showcase</span></td>
       <td class="num">10.0%</td>
       <td class="num">$10,118</td>
-      <td class="num pos">$118.00</td>
-      <td><a href="../family/f01/">open →</a></td></tr>
+      <td class="num pos" data-sort="118.0">+$118.00</td>
+      <td class="num"><a href="../family/f01/" style="color:var(--anchor)">open&nbsp;→</a></td></tr>
   
     
     
@@ -59,8 +78,8 @@
         </td>
       <td class="num">9.0%</td>
       <td class="num">$9,106</td>
-      <td class="num pos">$106.20</td>
-      <td><a href="../family/f02/">open →</a></td></tr>
+      <td class="num pos" data-sort="106.2">+$106.20</td>
+      <td class="num"><a href="../family/f02/" style="color:var(--anchor)">open&nbsp;→</a></td></tr>
   
     
     
@@ -68,8 +87,8 @@
         </td>
       <td class="num">8.5%</td>
       <td class="num">$8,600</td>
-      <td class="num pos">$100.30</td>
-      <td><a href="../family/f03/">open →</a></td></tr>
+      <td class="num pos" data-sort="100.3">+$100.30</td>
+      <td class="num"><a href="../family/f03/" style="color:var(--anchor)">open&nbsp;→</a></td></tr>
   
     
     
@@ -77,8 +96,8 @@
         </td>
       <td class="num">8.0%</td>
       <td class="num">$8,094</td>
-      <td class="num pos">$94.40</td>
-      <td><a href="../family/f04/">open →</a></td></tr>
+      <td class="num pos" data-sort="94.4">+$94.40</td>
+      <td class="num"><a href="../family/f04/" style="color:var(--anchor)">open&nbsp;→</a></td></tr>
   
     
     
@@ -86,8 +105,8 @@
         </td>
       <td class="num">8.0%</td>
       <td class="num">$8,094</td>
-      <td class="num pos">$94.40</td>
-      <td><a href="../family/f05/">open →</a></td></tr>
+      <td class="num pos" data-sort="94.4">+$94.40</td>
+      <td class="num"><a href="../family/f05/" style="color:var(--anchor)">open&nbsp;→</a></td></tr>
   
     
     
@@ -95,8 +114,8 @@
         </td>
       <td class="num">7.5%</td>
       <td class="num">$7,588</td>
-      <td class="num pos">$88.50</td>
-      <td><a href="../family/f06/">open →</a></td></tr>
+      <td class="num pos" data-sort="88.5">+$88.50</td>
+      <td class="num"><a href="../family/f06/" style="color:var(--anchor)">open&nbsp;→</a></td></tr>
   
     
     
@@ -104,8 +123,8 @@
         </td>
       <td class="num">7.0%</td>
       <td class="num">$7,083</td>
-      <td class="num pos">$82.60</td>
-      <td><a href="../family/f07/">open →</a></td></tr>
+      <td class="num pos" data-sort="82.6">+$82.60</td>
+      <td class="num"><a href="../family/f07/" style="color:var(--anchor)">open&nbsp;→</a></td></tr>
   
     
     
@@ -113,8 +132,8 @@
         </td>
       <td class="num">7.0%</td>
       <td class="num">$7,083</td>
-      <td class="num pos">$82.60</td>
-      <td><a href="../family/f08/">open →</a></td></tr>
+      <td class="num pos" data-sort="82.6">+$82.60</td>
+      <td class="num"><a href="../family/f08/" style="color:var(--anchor)">open&nbsp;→</a></td></tr>
   
     
     
@@ -122,8 +141,8 @@
         </td>
       <td class="num">6.5%</td>
       <td class="num">$6,577</td>
-      <td class="num pos">$76.70</td>
-      <td><a href="../family/f09/">open →</a></td></tr>
+      <td class="num pos" data-sort="76.7">+$76.70</td>
+      <td class="num"><a href="../family/f09/" style="color:var(--anchor)">open&nbsp;→</a></td></tr>
   
     
     
@@ -131,8 +150,8 @@
         </td>
       <td class="num">6.5%</td>
       <td class="num">$6,577</td>
-      <td class="num pos">$76.70</td>
-      <td><a href="../family/f10/">open →</a></td></tr>
+      <td class="num pos" data-sort="76.7">+$76.70</td>
+      <td class="num"><a href="../family/f10/" style="color:var(--anchor)">open&nbsp;→</a></td></tr>
   
     
     
@@ -140,8 +159,8 @@
         </td>
       <td class="num">6.0%</td>
       <td class="num">$6,071</td>
-      <td class="num pos">$70.80</td>
-      <td><a href="../family/f11/">open →</a></td></tr>
+      <td class="num pos" data-sort="70.8">+$70.80</td>
+      <td class="num"><a href="../family/f11/" style="color:var(--anchor)">open&nbsp;→</a></td></tr>
   
     
     
@@ -149,8 +168,8 @@
         </td>
       <td class="num">6.0%</td>
       <td class="num">$6,071</td>
-      <td class="num pos">$70.80</td>
-      <td><a href="../family/f12/">open →</a></td></tr>
+      <td class="num pos" data-sort="70.8">+$70.80</td>
+      <td class="num"><a href="../family/f12/" style="color:var(--anchor)">open&nbsp;→</a></td></tr>
   
     
     
@@ -158,8 +177,8 @@
         </td>
       <td class="num">5.0%</td>
       <td class="num">$5,059</td>
-      <td class="num pos">$59.00</td>
-      <td><a href="../family/f13/">open →</a></td></tr>
+      <td class="num pos" data-sort="59.0">+$59.00</td>
+      <td class="num"><a href="../family/f13/" style="color:var(--anchor)">open&nbsp;→</a></td></tr>
   
     
     
@@ -167,18 +186,14 @@
         </td>
       <td class="num">5.0%</td>
       <td class="num">$5,059</td>
-      <td class="num pos">$59.00</td>
-      <td><a href="../family/f14/">open →</a></td></tr>
+      <td class="num pos" data-sort="59.0">+$59.00</td>
+      <td class="num"><a href="../family/f14/" style="color:var(--anchor)">open&nbsp;→</a></td></tr>
   
   </tbody>
 </table></div>
-<p class="muted" style="font-size:12.5px;margin-top:10px">
-  Shares sum to 100%. Families are fictional, seeded for the pilot.</p>
+<p class="section-sub" style="margin-top:10px">Shares sum to 100%. Families are fictional, seeded for the pilot.</p>
 </main>
-
-<footer class="foot"><div class="wrap">
-  Anchorline Capital pilot · Alpaca <strong>paper</strong> account · not investment advice,
-  a learning exercise. Public, read-only; production would add authentication.
-</div></footer>
+</div>
+<script src="../assets/app.js" defer></script>
 </body>
 </html>

@@ -2,11 +2,18 @@
 {% block active %}overview{% endblock %}
 {% block title %}Anchorline Autopilot — overview{% endblock %}
 {% block content %}
-<h1>Pilot overview</h1>
-<p class="sub">Autonomous, news-driven US-equity pilot on an Alpaca paper account · trading window 16–18 Dec 2026</p>
+<div class="titlerow">
+  <div>
+    <h1>Overview</h1>
+    <p class="sub">An autonomous, news-driven US-equity pilot on an Alpaca paper account.
+      It is {{ '+' if above_anchor>=0 }}{{ above_anchor|money }} above its $100,000 anchor and
+      {{ vs_spy|pct }} versus SPY over the trading window.</p>
+  </div>
+  <div class="freshness">16–18 Dec 2026<br>paper · $100k pool</div>
+</div>
 
 <div class="kpis">
-  <div class="kpi"><div class="k">NAV</div><div class="v">{{ nav|money }}</div>
+  <div class="kpi lead"><div class="k">NAV</div><div class="v">{{ nav|money }}</div>
     <div class="d {{ day_change|signclass }}">{{ day_change|pct }} today</div></div>
   <div class="kpi"><div class="k">Total return</div>
     <div class="v {{ total_return|signclass }}">{{ total_return|pct }}</div>
@@ -15,25 +22,42 @@
     <div class="v {{ vs_spy|signclass }}">{{ vs_spy|pct }}</div>
     <div class="d muted">same window</div></div>
   <div class="kpi"><div class="k">Completed trades</div>
-    <div class="v">{{ completed }}<span class="muted" style="font-size:16px">/{{ target }}</span></div>
+    <div class="v">{{ completed }}<span class="u"> / {{ target }}</span></div>
     <div class="d muted">win rate {{ win_rate|pct0 }}</div></div>
-  <div class="kpi"><div class="k">Cost to run</div>
-    <div class="v">{{ running_cost|money2 }}</div><div class="d muted">cumulative</div></div>
+  <div class="kpi"><div class="k">Cost to run</div><div class="v">{{ running_cost|money2 }}</div>
+    <div class="d muted">cumulative · infra $0</div></div>
 </div>
 
-<div class="card">
-  <h2 style="margin-top:0">Portfolio vs SPY</h2>
-  {{ chart|safe }}
-  <div class="legend"><span><i class="n"></i>Portfolio</span><span><i class="s"></i>SPY</span></div>
+<div class="row-main">
+  <div class="card chartwrap">
+    <div class="card-head"><h2>Portfolio vs SPY</h2><span class="period">since the $100k start</span></div>
+    {{ chart|safe }}
+    <div class="chartlegend"><span><i></i>Portfolio</span><span class="s"><i></i>SPY</span></div>
+  </div>
+  <div class="anchored">
+    <div class="lead-fig {{ above_anchor|signclass }}">{{ '+' if above_anchor>=0 }}{{ above_anchor|money }}</div>
+    <div class="lead-cap">above the $100,000 anchor</div>
+    <ul class="rules">
+      <li><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+        <span>No position over 10% of NAV <span class="r-val">· max {{ largest_pct|pct0 }}</span></span></li>
+      <li><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+        <span>Cash never negative <span class="r-val">· {{ cash_pct|round(1) }}% in cash</span></span></li>
+      <li><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+        <span>No margin, no shorting <span class="r-val">· long only</span></span></li>
+      <li><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+        <span>Every position sold by the Friday close</span></li>
+    </ul>
+    <div class="flatten"><span class="muted">Flatten by</span> <span class="d">{{ flatten_label }}</span></div>
+  </div>
 </div>
 
 <h2>Three views</h2>
-<div class="cards3">
-  <a class="navlink" href="{{ base }}/karthik/"><h3>Investment head →</h3>
-    <p>Every trade, its reason and source link, rejections, source trust, conditions, and the daily cost to run.</p></a>
-  <a class="navlink" href="{{ base }}/family/"><h3>Client family →</h3>
-    <p>Each of the 14 families' pro-rata share in plain language. Iyer Family is the live showcase.</p></a>
-  <a class="navlink" href="{{ base }}/anand/"><h3>Owner →</h3>
-    <p>One screen: equity vs SPY, completed trades, win rate, largest position and today's status.</p></a>
+<div class="viewcards">
+  <a class="viewcard" href="{{ base }}/karthik/"><h3>Investment head <span class="ar">→</span></h3>
+    <p>Every trade, its reason and source link, gate rejections, source trust, conditions, and the daily cost to run.</p></a>
+  <a class="viewcard" href="{{ base }}/family/"><h3>Client family <span class="ar">→</span></h3>
+    <p>Each of the 14 families' pro-rata share, in plain language. The Iyer Family is the live showcase.</p></a>
+  <a class="viewcard" href="{{ base }}/anand/"><h3>Owner <span class="ar">→</span></h3>
+    <p>One screen: equity against SPY, completed trades, win rate, largest position and today's status.</p></a>
 </div>
 {% endblock %}

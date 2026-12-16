@@ -6,40 +6,61 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Anchorline Autopilot — overview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./assets/style.css">
 </head>
 <body>
-<header class="topbar">
-  <div class="wrap">
-    <a class="brand" href="./index.html">
-      <span class="mark">◈</span> Anchorline <span class="muted">Autopilot</span>
+<div class="app">
+  <aside class="sidebar">
+    <a class="brand" href="./index.html" aria-label="Anchorline Autopilot home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="4" r="2"/><line x1="12" y1="6" x2="12" y2="21"/>
+        <path d="M5 13a7 7 0 0 0 14 0"/><line x1="4" y1="13" x2="6" y2="13"/>
+        <line x1="18" y1="13" x2="20" y2="13"/><line x1="9.2" y1="9" x2="14.8" y2="9"/>
+      </svg>
+      <span>Anchorline <span class="b2">Autopilot</span></span>
     </a>
-    <div class="asof">
-      as of 2026-12-17 17:05 UTC
+    <div class="scope">Alpaca paper pool · $100k start</div>
+    
+    <div class="sample-chip">Sample data, seeded for layout until go-live.</div>
+    
+    <nav class="nav">
+      <a href="./index.html" class="on" aria-current=page>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Overview</a>
+      <a href="./karthik/" class="">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="3.5" cy="6" r="1.2"/><circle cx="3.5" cy="12" r="1.2"/><circle cx="3.5" cy="18" r="1.2"/></svg>
+        Investment head</a>
+      <a href="./family/" class="">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><path d="M16 5.5a3 3 0 0 1 0 5.6"/><path d="M17 14.5a5.5 5.5 0 0 1 3.5 5.5"/></svg>
+        Client family</a>
+      <a href="./anand/" class="">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+        Owner</a>
+    </nav>
+    <div class="side-foot">
+      <div>Updated <span class="asof">2026-12-17 17:05 UTC</span></div>
       
+      <div class="note"><span class="paper">Alpaca paper account.</span> Not investment advice,
+        a learning exercise. Public, read-only.</div>
     </div>
+  </aside>
+
+  <main class="canvas">
+<div class="titlerow">
+  <div>
+    <h1>Overview</h1>
+    <p class="sub">An autonomous, news-driven US-equity pilot on an Alpaca paper account.
+      It is +$1,180 above its $100,000 anchor and
+      +0.78% versus SPY over the trading window.</p>
   </div>
-  <nav class="tabs wrap">
-    <a href="./index.html" class="on">Overview</a>
-    <a href="./karthik/" class="">Investment head</a>
-    <a href="./family/" class="">Client family</a>
-    <a href="./anand/" class="">Owner</a>
-  </nav>
-</header>
-
-
-<div class="banner sample wrap-full"><div class="wrap">
-  <strong>Sample data.</strong> Awaiting go-live — these figures are seeded for layout.
-  Live Alpaca paper trades replace them automatically once the owner sets the keys.
-</div></div>
-
-
-<main class="wrap">
-<h1>Pilot overview</h1>
-<p class="sub">Autonomous, news-driven US-equity pilot on an Alpaca paper account · trading window 16–18 Dec 2026</p>
+  <div class="freshness">16–18 Dec 2026<br>paper · $100k pool</div>
+</div>
 
 <div class="kpis">
-  <div class="kpi"><div class="k">NAV</div><div class="v">$101,180</div>
+  <div class="kpi lead"><div class="k">NAV</div><div class="v">$101,180</div>
     <div class="d pos">+0.56% today</div></div>
   <div class="kpi"><div class="k">Total return</div>
     <div class="v pos">+1.18%</div>
@@ -48,39 +69,57 @@
     <div class="v pos">+0.78%</div>
     <div class="d muted">same window</div></div>
   <div class="kpi"><div class="k">Completed trades</div>
-    <div class="v">11<span class="muted" style="font-size:16px">/20</span></div>
+    <div class="v">11<span class="u"> / 20</span></div>
     <div class="d muted">win rate 81.8%</div></div>
-  <div class="kpi"><div class="k">Cost to run</div>
-    <div class="v">$0.04</div><div class="d muted">cumulative</div></div>
+  <div class="kpi"><div class="k">Cost to run</div><div class="v">$0.04</div>
+    <div class="d muted">cumulative · infra $0</div></div>
 </div>
 
-<div class="card">
-  <h2 style="margin-top:0">Portfolio vs SPY</h2>
-  <svg viewBox="0 0 720 240" class="navchart" role="img"
-      aria-label="Portfolio value versus SPY, rebased to 100">
-  <line x1="32" y1="139.2" x2="688" y2="139.2" class="grid"/>
-  <polyline points="32.0,121.9 688.0,111.6" class="line-spy"/>
-  <polyline points="32.0,139.2 688.0,100.8" class="line-nav"/>
-  <text x="32" y="20" class="axis">rebased to 100</text>
-  <text x="32" y="230" class="axis" text-anchor="middle">12-16</text><text x="688" y="230" class="axis" text-anchor="middle">12-17</text>
+<div class="row-main">
+  <div class="card chartwrap">
+    <div class="card-head"><h2>Portfolio vs SPY</h2><span class="period">since the $100k start</span></div>
+    <svg viewBox="0 0 660 158" class="navchart" role="img"
+      aria-label="Portfolio value versus SPY since the $100,000 start, both as percent.">
+  <line x1="44" y1="132.0" x2="600" y2="132.0" class="grid"/><text x="36" y="136.0" class="tick" text-anchor="end">100</text><line x1="44" y1="94.0" x2="600" y2="94.0" class="grid"/><text x="36" y="98.0" class="tick" text-anchor="end">100.5</text><line x1="44" y1="56.0" x2="600" y2="56.0" class="grid"/><text x="36" y="60.0" class="tick" text-anchor="end">101</text><line x1="44" y1="18.0" x2="600" y2="18.0" class="grid"/><text x="36" y="22.0" class="tick" text-anchor="end">101.5</text>
+  <line x1="44" y1="132.0" x2="600" y2="132.0" class="anchor"/>
+  <text x="44" y="126.0" class="anchor-lab">anchor · $100,000 start</text>
+  <polyline points="44.0,113.0 600.0,101.6" class="line-spy"/>
+  <polyline points="44.0,84.9 600.0,42.3" class="line-nav"/>
+  <circle cx="44.0" cy="113.0" r="2.5" class="pt-spy"/><circle cx="600.0" cy="101.6" r="2.5" class="pt-spy"/><circle cx="44.0" cy="84.9" r="4" class="pt" tabindex="0" role="button" data-date="2026-12-16" data-nav="$100,620" data-spy="+0.25%" aria-label="2026-12-16: portfolio $100,620, SPY +0.25%"></circle><circle cx="600.0" cy="42.3" r="4" class="pt" tabindex="0" role="button" data-date="2026-12-17" data-nav="$101,180" data-spy="+0.40%" aria-label="2026-12-17: portfolio $101,180, SPY +0.40%"></circle>
+  <text x="608" y="46.3" class="endlab nav">+1.18%</text>
+  <text x="608" y="105.6" class="endlab spy">+0.40%</text>
+  <text x="44.0" y="148" class="tick" text-anchor="middle">12-16</text><text x="600.0" y="148" class="tick" text-anchor="middle">12-17</text>
 </svg>
-  <div class="legend"><span><i class="n"></i>Portfolio</span><span><i class="s"></i>SPY</span></div>
+    <div class="chartlegend"><span><i></i>Portfolio</span><span class="s"><i></i>SPY</span></div>
+  </div>
+  <div class="anchored">
+    <div class="lead-fig pos">+$1,180</div>
+    <div class="lead-cap">above the $100,000 anchor</div>
+    <ul class="rules">
+      <li><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+        <span>No position over 10% of NAV <span class="r-val">· max 4.0%</span></span></li>
+      <li><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+        <span>Cash never negative <span class="r-val">· 58.2% in cash</span></span></li>
+      <li><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+        <span>No margin, no shorting <span class="r-val">· long only</span></span></li>
+      <li><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+        <span>Every position sold by the Friday close</span></li>
+    </ul>
+    <div class="flatten"><span class="muted">Flatten by</span> <span class="d">Fri 18 Dec</span></div>
+  </div>
 </div>
 
 <h2>Three views</h2>
-<div class="cards3">
-  <a class="navlink" href="./karthik/"><h3>Investment head →</h3>
-    <p>Every trade, its reason and source link, rejections, source trust, conditions, and the daily cost to run.</p></a>
-  <a class="navlink" href="./family/"><h3>Client family →</h3>
-    <p>Each of the 14 families' pro-rata share in plain language. Iyer Family is the live showcase.</p></a>
-  <a class="navlink" href="./anand/"><h3>Owner →</h3>
-    <p>One screen: equity vs SPY, completed trades, win rate, largest position and today's status.</p></a>
+<div class="viewcards">
+  <a class="viewcard" href="./karthik/"><h3>Investment head <span class="ar">→</span></h3>
+    <p>Every trade, its reason and source link, gate rejections, source trust, conditions, and the daily cost to run.</p></a>
+  <a class="viewcard" href="./family/"><h3>Client family <span class="ar">→</span></h3>
+    <p>Each of the 14 families' pro-rata share, in plain language. The Iyer Family is the live showcase.</p></a>
+  <a class="viewcard" href="./anand/"><h3>Owner <span class="ar">→</span></h3>
+    <p>One screen: equity against SPY, completed trades, win rate, largest position and today's status.</p></a>
 </div>
 </main>
-
-<footer class="foot"><div class="wrap">
-  Anchorline Capital pilot · Alpaca <strong>paper</strong> account · not investment advice,
-  a learning exercise. Public, read-only; production would add authentication.
-</div></footer>
+</div>
+<script src="./assets/app.js" defer></script>
 </body>
 </html>

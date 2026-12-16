@@ -5,95 +5,107 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Investment head — Karthik</title>
+  <title>Investment head · Karthik</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
-<header class="topbar">
-  <div class="wrap">
-    <a class="brand" href="../index.html">
-      <span class="mark">◈</span> Anchorline <span class="muted">Autopilot</span>
+<div class="app">
+  <aside class="sidebar">
+    <a class="brand" href="../index.html" aria-label="Anchorline Autopilot home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="4" r="2"/><line x1="12" y1="6" x2="12" y2="21"/>
+        <path d="M5 13a7 7 0 0 0 14 0"/><line x1="4" y1="13" x2="6" y2="13"/>
+        <line x1="18" y1="13" x2="20" y2="13"/><line x1="9.2" y1="9" x2="14.8" y2="9"/>
+      </svg>
+      <span>Anchorline <span class="b2">Autopilot</span></span>
     </a>
-    <div class="asof">
-      as of 2026-12-17 17:05 UTC
+    <div class="scope">Alpaca paper pool · $100k start</div>
+    
+    <div class="sample-chip">Sample data, seeded for layout until go-live.</div>
+    
+    <nav class="nav">
+      <a href="../index.html" class="">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Overview</a>
+      <a href="../karthik/" class="on" aria-current=page>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="3.5" cy="6" r="1.2"/><circle cx="3.5" cy="12" r="1.2"/><circle cx="3.5" cy="18" r="1.2"/></svg>
+        Investment head</a>
+      <a href="../family/" class="">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><path d="M16 5.5a3 3 0 0 1 0 5.6"/><path d="M17 14.5a5.5 5.5 0 0 1 3.5 5.5"/></svg>
+        Client family</a>
+      <a href="../anand/" class="">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+        Owner</a>
+    </nav>
+    <div class="side-foot">
+      <div>Updated <span class="asof">2026-12-17 17:05 UTC</span></div>
       
+      <div class="note"><span class="paper">Alpaca paper account.</span> Not investment advice,
+        a learning exercise. Public, read-only.</div>
     </div>
+  </aside>
+
+  <main class="canvas">
+<div class="titlerow">
+  <div>
+    <h1>Investment head</h1>
+    <p class="sub">Karthik · every decision, its evidence, and the cost of running the system.
+      5 open · 11 completed · 6 gate rejections this window.</p>
   </div>
-  <nav class="tabs wrap">
-    <a href="../index.html" class="">Overview</a>
-    <a href="../karthik/" class="on">Investment head</a>
-    <a href="../family/" class="">Client family</a>
-    <a href="../anand/" class="">Owner</a>
-  </nav>
-</header>
-
-
-<div class="banner sample wrap-full"><div class="wrap">
-  <strong>Sample data.</strong> Awaiting go-live — these figures are seeded for layout.
-  Live Alpaca paper trades replace them automatically once the owner sets the keys.
-</div></div>
-
-
-<main class="wrap">
-<h1>Investment-head view</h1>
-<p class="sub">Karthik · every decision, its evidence, and the cost of running the system</p>
-
-<div class="kpis">
-  <div class="kpi"><div class="k">NAV</div><div class="v">$101,180</div>
-    <div class="d pos">+0.56% today</div></div>
-  <div class="kpi"><div class="k">Total / vs SPY</div>
-    <div class="v pos">+1.18%</div>
-    <div class="d pos">+0.78% vs SPY</div></div>
-  <div class="kpi"><div class="k">Completed</div><div class="v">11/20</div>
-    <div class="d muted">5 open</div></div>
-  <div class="kpi"><div class="k">Cash reserve</div><div class="v">58.2%</div>
-    <div class="d muted">floor 10%</div></div>
-  <div class="kpi"><div class="k">Cost to run</div><div class="v">$0.04</div>
-    <div class="d muted">LLM tokens; infra $0</div></div>
+  <div class="freshness">16–18 Dec 2026</div>
 </div>
 
-<div class="card"><h2 style="margin-top:0">Portfolio vs SPY</h2><svg viewBox="0 0 720 240" class="navchart" role="img"
-      aria-label="Portfolio value versus SPY, rebased to 100">
-  <line x1="32" y1="139.2" x2="688" y2="139.2" class="grid"/>
-  <polyline points="32.0,121.9 688.0,111.6" class="line-spy"/>
-  <polyline points="32.0,139.2 688.0,100.8" class="line-nav"/>
-  <text x="32" y="20" class="axis">rebased to 100</text>
-  <text x="32" y="230" class="axis" text-anchor="middle">12-16</text><text x="688" y="230" class="axis" text-anchor="middle">12-17</text>
-</svg>
-  <div class="legend"><span><i class="n"></i>Portfolio</span><span><i class="s"></i>SPY</span></div></div>
+<div class="kpis">
+  <div class="kpi lead"><div class="k">NAV</div><div class="v">$101,180</div>
+    <div class="d pos">+0.56% today</div></div>
+  <div class="kpi"><div class="k">Total return</div>
+    <div class="v pos">+1.18%</div>
+    <div class="d pos">+0.78% vs SPY</div></div>
+  <div class="kpi"><div class="k">Completed</div>
+    <div class="v">11<span class="u"> / 20</span></div>
+    <div class="d muted">5 open</div></div>
+  <div class="kpi"><div class="k">Cash reserve</div>
+    <div class="v">58.2<span class="u">%</span></div>
+    <div class="d muted">floor 10%</div></div>
+  <div class="kpi"><div class="k">Cost to run</div><div class="v">$0.04</div>
+    <div class="d muted">LLM tokens · infra $0</div></div>
+</div>
 
 <h2>Open positions</h2>
-<div class="tablewrap"><table>
+<div class="tablewrap scroll"><table data-sortable>
   <thead><tr><th>Symbol</th><th class="num">Qty</th><th class="num">% NAV</th>
-    <th>Entry</th><th>Forced exit</th><th>Reason</th><th class="num">Trust</th></tr></thead>
+    <th>Entry</th><th>Forced exit</th><th class="no-sort">Reason</th><th class="num">Trust</th></tr></thead>
   <tbody>
   
     <tr><td class="sym">AMD</td><td class="num">26</td>
-      <td class="num">4.0%</td><td>2026-12-17</td>
+      <td class="num">4.0%</td><td class="muted">2026-12-17</td>
       <td>2026-12-18 <span class="muted">(1d)</span></td>
       <td class="reason">8-K product launch with a named design win.</td>
       <td class="num">0.86</td></tr>
   
     <tr><td class="sym">CRM</td><td class="num">25</td>
-      <td class="num">3.8%</td><td>2026-12-17</td>
+      <td class="num">3.8%</td><td class="muted">2026-12-17</td>
       <td>2026-12-18 <span class="muted">(1d)</span></td>
       <td class="reason">Guidance raise in the company release, price not yet moved.</td>
       <td class="num">0.71</td></tr>
   
     <tr><td class="sym">NFLX</td><td class="num">24</td>
-      <td class="num">3.7%</td><td>2026-12-17</td>
+      <td class="num">3.7%</td><td class="muted">2026-12-17</td>
       <td>2026-12-18 <span class="muted">(1d)</span></td>
       <td class="reason">Analyst upgrade with a second corroborating source.</td>
       <td class="num">0.66</td></tr>
   
     <tr><td class="sym">GOOGL</td><td class="num">26</td>
-      <td class="num">4.0%</td><td>2026-12-17</td>
+      <td class="num">4.0%</td><td class="muted">2026-12-17</td>
       <td>2026-12-18 <span class="muted">(1d)</span></td>
       <td class="reason">Regulatory clearance for an acquisition.</td>
       <td class="num">0.86</td></tr>
   
     <tr><td class="sym">MRK</td><td class="num">24</td>
-      <td class="num">3.6%</td><td>2026-12-17</td>
+      <td class="num">3.6%</td><td class="muted">2026-12-17</td>
       <td>2026-12-18 <span class="muted">(1d)</span></td>
       <td class="reason">Phase-3 readout positive; primary press release.</td>
       <td class="num">0.64</td></tr>
@@ -101,146 +113,148 @@
   </tbody>
 </table></div>
 
-<h2>All trades — reason, evidence &amp; source</h2>
-<div class="tablewrap"><table>
-  <thead><tr><th>Symbol</th><th>Side</th><th class="num">% NAV</th><th>Reason</th>
-    <th>Evidence</th><th>Source</th><th class="num">Trust</th><th>Status</th><th class="num">P&amp;L</th></tr></thead>
+<h2>Trade ledger · reason, evidence &amp; source</h2>
+<p class="section-sub">Click a column to sort. Every buy carries a cited item, a live 200-OK source URL and a verbatim quote.</p>
+<div class="tablewrap scroll"><table data-sortable>
+  <thead><tr><th>Symbol</th><th class="no-sort">Side</th><th class="num">% NAV</th>
+    <th class="no-sort">Reason</th><th class="no-sort">Evidence</th><th>Source</th>
+    <th class="num">Trust</th><th>Status</th><th class="num">P&amp;L</th></tr></thead>
   <tbody>
   
-    <tr><td class="sym">AAPL</td><td>buy</td>
+    <tr><td class="sym">AAPL</td><td class="muted">buy</td>
       <td class="num">4.0%</td>
       <td class="reason">FY-guidance raise in company 8-K; price flat since release.</td>
-      <td class="quote">“raised full-year revenue guidance above the prior range” <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;ticker=AAPL&amp;type=8-K" target="_blank" rel="noopener noreferrer">link ↗</a></td>
+      <td class="quote">“raised full-year revenue guidance above the prior range” <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;ticker=AAPL&amp;type=8-K" target="_blank" rel="noopener noreferrer">source&nbsp;↗</a></td>
       <td>sec_edgar</td><td class="num">0.86</td>
       <td><span class="pill closed">closed</span></td>
-      <td class="num pos">$182.00</td></tr>
+      <td class="num pos" data-sort="182.0">$182.00</td></tr>
   
-    <tr><td class="sym">MSFT</td><td>buy</td>
+    <tr><td class="sym">MSFT</td><td class="muted">buy</td>
       <td class="num">4.0%</td>
       <td class="reason">Multi-year cloud contract win announced on the wire.</td>
-      <td class="quote">“awarded a multi-year cloud agreement valued at $1.2 billion” <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;ticker=MSFT&amp;type=8-K" target="_blank" rel="noopener noreferrer">link ↗</a></td>
+      <td class="quote">“awarded a multi-year cloud agreement valued at $1.2 billion” <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;ticker=MSFT&amp;type=8-K" target="_blank" rel="noopener noreferrer">source&nbsp;↗</a></td>
       <td>businesswire</td><td class="num">0.71</td>
       <td><span class="pill closed">closed</span></td>
-      <td class="num pos">$240.00</td></tr>
+      <td class="num pos" data-sort="240.0">$240.00</td></tr>
   
-    <tr><td class="sym">NVDA</td><td>buy</td>
+    <tr><td class="sym">NVDA</td><td class="muted">buy</td>
       <td class="num">3.8%</td>
       <td class="reason">8-K: new data-centre supply agreement, concrete positive effect.</td>
-      <td class="quote">“entered a supply agreement expanding data-centre capacity” <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;ticker=NVDA&amp;type=8-K" target="_blank" rel="noopener noreferrer">link ↗</a></td>
+      <td class="quote">“entered a supply agreement expanding data-centre capacity” <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;ticker=NVDA&amp;type=8-K" target="_blank" rel="noopener noreferrer">source&nbsp;↗</a></td>
       <td>sec_edgar</td><td class="num">0.86</td>
       <td><span class="pill closed">closed</span></td>
-      <td class="num pos">$300.00</td></tr>
+      <td class="num pos" data-sort="300.0">$300.00</td></tr>
   
-    <tr><td class="sym">JPM</td><td>buy</td>
+    <tr><td class="sym">JPM</td><td class="muted">buy</td>
       <td class="num">4.0%</td>
       <td class="reason">Board authorised a new buyback programme.</td>
-      <td class="quote">“authorized the repurchase of up to $30 billion of common stock” <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;ticker=JPM&amp;type=8-K" target="_blank" rel="noopener noreferrer">link ↗</a></td>
+      <td class="quote">“authorized the repurchase of up to $30 billion of common stock” <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;ticker=JPM&amp;type=8-K" target="_blank" rel="noopener noreferrer">source&nbsp;↗</a></td>
       <td>sec_edgar</td><td class="num">0.86</td>
       <td><span class="pill closed">closed</span></td>
-      <td class="num pos">$120.00</td></tr>
+      <td class="num pos" data-sort="120.0">$120.00</td></tr>
   
-    <tr><td class="sym">LLY</td><td>buy</td>
+    <tr><td class="sym">LLY</td><td class="muted">buy</td>
       <td class="num">3.9%</td>
       <td class="reason">Regulatory approval for a new indication.</td>
-      <td class="quote">“received regulatory approval for an expanded indication” <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;ticker=LLY&amp;type=8-K" target="_blank" rel="noopener noreferrer">link ↗</a></td>
+      <td class="quote">“received regulatory approval for an expanded indication” <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;ticker=LLY&amp;type=8-K" target="_blank" rel="noopener noreferrer">source&nbsp;↗</a></td>
       <td>globenewswire</td><td class="num">0.66</td>
       <td><span class="pill closed">closed</span></td>
-      <td class="num pos">$410.00</td></tr>
+      <td class="num pos" data-sort="410.0">$410.00</td></tr>
   
-    <tr><td class="sym">COST</td><td>buy</td>
+    <tr><td class="sym">COST</td><td class="muted">buy</td>
       <td class="num">4.0%</td>
       <td class="reason">Earnings beat with guidance held.</td>
-      <td class="quote">“reported quarterly revenue above guidance” <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;ticker=COST&amp;type=8-K" target="_blank" rel="noopener noreferrer">link ↗</a></td>
+      <td class="quote">“reported quarterly revenue above guidance” <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;ticker=COST&amp;type=8-K" target="_blank" rel="noopener noreferrer">source&nbsp;↗</a></td>
       <td>sec_edgar</td><td class="num">0.86</td>
       <td><span class="pill closed">closed</span></td>
-      <td class="num pos">$95.00</td></tr>
+      <td class="num pos" data-sort="95.0">$95.00</td></tr>
   
-    <tr><td class="sym">V</td><td>buy</td>
+    <tr><td class="sym">V</td><td class="muted">buy</td>
       <td class="num">3.7%</td>
       <td class="reason">Named analyst upgrade corroborated by a filing.</td>
-      <td class="quote">“upgraded to overweight with a raised price target” <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;ticker=V&amp;type=8-K" target="_blank" rel="noopener noreferrer">link ↗</a></td>
+      <td class="quote">“upgraded to overweight with a raised price target” <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;ticker=V&amp;type=8-K" target="_blank" rel="noopener noreferrer">source&nbsp;↗</a></td>
       <td>businesswire</td><td class="num">0.71</td>
       <td><span class="pill closed">closed</span></td>
-      <td class="num neg">$-60.00</td></tr>
+      <td class="num neg" data-sort="-60.0">$-60.00</td></tr>
   
-    <tr><td class="sym">AVGO</td><td>buy</td>
+    <tr><td class="sym">AVGO</td><td class="muted">buy</td>
       <td class="num">4.0%</td>
       <td class="reason">Insider cluster buying disclosed on Form 4.</td>
-      <td class="quote">“reported open-market purchases by three officers” <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;ticker=AVGO&amp;type=8-K" target="_blank" rel="noopener noreferrer">link ↗</a></td>
+      <td class="quote">“reported open-market purchases by three officers” <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;ticker=AVGO&amp;type=8-K" target="_blank" rel="noopener noreferrer">source&nbsp;↗</a></td>
       <td>sec_edgar</td><td class="num">0.86</td>
       <td><span class="pill closed">closed</span></td>
-      <td class="num pos">$210.00</td></tr>
+      <td class="num pos" data-sort="210.0">$210.00</td></tr>
   
-    <tr><td class="sym">ORCL</td><td>buy</td>
+    <tr><td class="sym">ORCL</td><td class="muted">buy</td>
       <td class="num">3.8%</td>
       <td class="reason">Guidance raise in the company release.</td>
-      <td class="quote">“raised full-year guidance on cloud momentum” <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;ticker=ORCL&amp;type=8-K" target="_blank" rel="noopener noreferrer">link ↗</a></td>
+      <td class="quote">“raised full-year guidance on cloud momentum” <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;ticker=ORCL&amp;type=8-K" target="_blank" rel="noopener noreferrer">source&nbsp;↗</a></td>
       <td>prnewswire</td><td class="num">0.64</td>
       <td><span class="pill closed">closed</span></td>
-      <td class="num pos">$140.00</td></tr>
+      <td class="num pos" data-sort="140.0">$140.00</td></tr>
   
-    <tr><td class="sym">UBER</td><td>buy</td>
+    <tr><td class="sym">UBER</td><td class="muted">buy</td>
       <td class="num">3.6%</td>
       <td class="reason">Contract win; concrete, dated, primary source.</td>
-      <td class="quote">“signed a multi-year enterprise logistics agreement” <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;ticker=UBER&amp;type=8-K" target="_blank" rel="noopener noreferrer">link ↗</a></td>
+      <td class="quote">“signed a multi-year enterprise logistics agreement” <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;ticker=UBER&amp;type=8-K" target="_blank" rel="noopener noreferrer">source&nbsp;↗</a></td>
       <td>businesswire</td><td class="num">0.71</td>
       <td><span class="pill closed">closed</span></td>
-      <td class="num neg">$-40.00</td></tr>
+      <td class="num neg" data-sort="-40.0">$-40.00</td></tr>
   
-    <tr><td class="sym">HD</td><td>buy</td>
+    <tr><td class="sym">HD</td><td class="muted">buy</td>
       <td class="num">3.9%</td>
       <td class="reason">Dividend increase authorised by the board.</td>
-      <td class="quote">“increased its quarterly dividend by 9%” <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;ticker=HD&amp;type=8-K" target="_blank" rel="noopener noreferrer">link ↗</a></td>
+      <td class="quote">“increased its quarterly dividend by 9%” <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;ticker=HD&amp;type=8-K" target="_blank" rel="noopener noreferrer">source&nbsp;↗</a></td>
       <td>sec_edgar</td><td class="num">0.86</td>
       <td><span class="pill closed">closed</span></td>
-      <td class="num pos">$75.00</td></tr>
+      <td class="num pos" data-sort="75.0">$75.00</td></tr>
   
-    <tr><td class="sym">AMD</td><td>buy</td>
+    <tr><td class="sym">AMD</td><td class="muted">buy</td>
       <td class="num">4.0%</td>
       <td class="reason">8-K product launch with a named design win.</td>
-      <td class="quote">“announced a design win with a top-tier hyperscaler” <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;ticker=AMD&amp;type=8-K" target="_blank" rel="noopener noreferrer">link ↗</a></td>
+      <td class="quote">“announced a design win with a top-tier hyperscaler” <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;ticker=AMD&amp;type=8-K" target="_blank" rel="noopener noreferrer">source&nbsp;↗</a></td>
       <td>sec_edgar</td><td class="num">0.86</td>
       <td><span class="pill open">open</span></td>
-      <td class="num flat">—</td></tr>
+      <td class="num flat" data-sort="0"><span class="dash">—</span></td></tr>
   
-    <tr><td class="sym">CRM</td><td>buy</td>
+    <tr><td class="sym">CRM</td><td class="muted">buy</td>
       <td class="num">3.8%</td>
       <td class="reason">Guidance raise in the company release, price not yet moved.</td>
-      <td class="quote">“raised full-year operating-margin guidance” <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;ticker=CRM&amp;type=8-K" target="_blank" rel="noopener noreferrer">link ↗</a></td>
+      <td class="quote">“raised full-year operating-margin guidance” <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;ticker=CRM&amp;type=8-K" target="_blank" rel="noopener noreferrer">source&nbsp;↗</a></td>
       <td>businesswire</td><td class="num">0.71</td>
       <td><span class="pill open">open</span></td>
-      <td class="num flat">—</td></tr>
+      <td class="num flat" data-sort="0"><span class="dash">—</span></td></tr>
   
-    <tr><td class="sym">NFLX</td><td>buy</td>
+    <tr><td class="sym">NFLX</td><td class="muted">buy</td>
       <td class="num">3.7%</td>
       <td class="reason">Analyst upgrade with a second corroborating source.</td>
-      <td class="quote">“double-upgraded on subscriber re-acceleration” <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;ticker=NFLX&amp;type=8-K" target="_blank" rel="noopener noreferrer">link ↗</a></td>
+      <td class="quote">“double-upgraded on subscriber re-acceleration” <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;ticker=NFLX&amp;type=8-K" target="_blank" rel="noopener noreferrer">source&nbsp;↗</a></td>
       <td>globenewswire</td><td class="num">0.66</td>
       <td><span class="pill open">open</span></td>
-      <td class="num flat">—</td></tr>
+      <td class="num flat" data-sort="0"><span class="dash">—</span></td></tr>
   
-    <tr><td class="sym">GOOGL</td><td>buy</td>
+    <tr><td class="sym">GOOGL</td><td class="muted">buy</td>
       <td class="num">4.0%</td>
       <td class="reason">Regulatory clearance for an acquisition.</td>
-      <td class="quote">“received unconditional regulatory clearance” <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;ticker=GOOGL&amp;type=8-K" target="_blank" rel="noopener noreferrer">link ↗</a></td>
+      <td class="quote">“received unconditional regulatory clearance” <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;ticker=GOOGL&amp;type=8-K" target="_blank" rel="noopener noreferrer">source&nbsp;↗</a></td>
       <td>sec_edgar</td><td class="num">0.86</td>
       <td><span class="pill open">open</span></td>
-      <td class="num flat">—</td></tr>
+      <td class="num flat" data-sort="0"><span class="dash">—</span></td></tr>
   
-    <tr><td class="sym">MRK</td><td>buy</td>
+    <tr><td class="sym">MRK</td><td class="muted">buy</td>
       <td class="num">3.6%</td>
       <td class="reason">Phase-3 readout positive; primary press release.</td>
-      <td class="quote">“met its primary endpoint in a late-stage trial” <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;ticker=MRK&amp;type=8-K" target="_blank" rel="noopener noreferrer">link ↗</a></td>
+      <td class="quote">“met its primary endpoint in a late-stage trial” <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;ticker=MRK&amp;type=8-K" target="_blank" rel="noopener noreferrer">source&nbsp;↗</a></td>
       <td>prnewswire</td><td class="num">0.64</td>
       <td><span class="pill open">open</span></td>
-      <td class="num flat">—</td></tr>
+      <td class="num flat" data-sort="0"><span class="dash">—</span></td></tr>
   
   </tbody>
 </table></div>
 
 <div class="grid2">
   <div>
-    <h2>Notable gate rejections</h2>
+    <h2>Gate rejections</h2>
     <div class="tablewrap"><table>
       <thead><tr><th>Symbol</th><th>Codes</th><th>Detail</th></tr></thead>
       <tbody>
@@ -274,40 +288,40 @@
   </div>
   <div>
     <h2>Source registry &amp; trust</h2>
-    <div class="tablewrap"><table>
+    <div class="tablewrap"><table data-sortable>
       <thead><tr><th>Source</th><th>Type</th><th class="num">n</th>
-        <th class="num">W/L</th><th>Weight</th></tr></thead>
+        <th class="num">W/L</th><th class="no-sort">Weight</th></tr></thead>
       <tbody>
       
-        <tr><td class="sym">sec_edgar</td><td>filing</td>
+        <tr><td class="sym">sec_edgar</td><td class="muted">filing</td>
           <td class="num">11</td><td class="num">8/3</td>
-          <td><div class="trustbar"><i style="width:86.0%"></i></div>
-            <span class="muted" style="font-size:12px">0.86</span></td></tr>
+          <td><span class="trustbar"><span class="track"><i style="width:86.0%"></i></span>
+            <span class="val">0.86</span></span></td></tr>
       
-        <tr><td class="sym">businesswire</td><td>wire</td>
+        <tr><td class="sym">businesswire</td><td class="muted">wire</td>
           <td class="num">7</td><td class="num">4/3</td>
-          <td><div class="trustbar"><i style="width:71.0%"></i></div>
-            <span class="muted" style="font-size:12px">0.71</span></td></tr>
+          <td><span class="trustbar"><span class="track"><i style="width:71.0%"></i></span>
+            <span class="val">0.71</span></span></td></tr>
       
-        <tr><td class="sym">globenewswire</td><td>wire</td>
+        <tr><td class="sym">globenewswire</td><td class="muted">wire</td>
           <td class="num">5</td><td class="num">3/2</td>
-          <td><div class="trustbar"><i style="width:66.0%"></i></div>
-            <span class="muted" style="font-size:12px">0.66</span></td></tr>
+          <td><span class="trustbar"><span class="track"><i style="width:66.0%"></i></span>
+            <span class="val">0.66</span></span></td></tr>
       
-        <tr><td class="sym">prnewswire</td><td>wire</td>
+        <tr><td class="sym">prnewswire</td><td class="muted">wire</td>
           <td class="num">4</td><td class="num">2/2</td>
-          <td><div class="trustbar"><i style="width:64.0%"></i></div>
-            <span class="muted" style="font-size:12px">0.64</span></td></tr>
+          <td><span class="trustbar"><span class="track"><i style="width:64.0%"></i></span>
+            <span class="val">0.64</span></span></td></tr>
       
-        <tr><td class="sym">google_news</td><td>discovery</td>
+        <tr><td class="sym">google_news</td><td class="muted">discovery</td>
           <td class="num">6</td><td class="num">2/4</td>
-          <td><div class="trustbar"><i style="width:38.0%"></i></div>
-            <span class="muted" style="font-size:12px">0.38</span></td></tr>
+          <td><span class="trustbar"><span class="track"><i style="width:38.0%"></i></span>
+            <span class="val">0.38</span></span></td></tr>
       
-        <tr><td class="sym">yahoo_finance</td><td>discovery</td>
+        <tr><td class="sym">yahoo_finance</td><td class="muted">discovery</td>
           <td class="num">2</td><td class="num">0/2</td>
-          <td><div class="trustbar"><i style="width:29.0%"></i></div>
-            <span class="muted" style="font-size:12px">0.29</span></td></tr>
+          <td><span class="trustbar"><span class="track"><i style="width:29.0%"></i></span>
+            <span class="val">0.29</span></span></td></tr>
       
       </tbody>
     </table></div>
@@ -318,66 +332,83 @@
   <div>
     <h2>Conditions timeline</h2>
     <div class="tablewrap"><table>
-      <thead><tr><th>v</th><th>Applied</th><th>Notes</th></tr></thead>
+      <thead><tr><th>Version</th><th>Applied</th><th>Notes &amp; restrictions</th></tr></thead>
       <tbody>
       
         <tr><td class="num">1</td>
-          <td class="mono" style="font-size:12px">{&#39;max_position_pct&#39;: 10.0}</td>
-          <td class="muted">Requested 25, applied 10.0 (committee ceiling).</td></tr>
+          <td>max position pct 10.0</td>
+          <td class="muted">Requested 25, applied 10.0 (committee ceiling).; avoid airlines this week</td></tr>
       
       </tbody>
     </table></div>
   </div>
   <div>
-    <h2>Email log &amp; job health</h2>
+    <h2>Email log</h2>
     <div class="tablewrap"><table>
       <thead><tr><th>From</th><th>Auth</th><th>Action</th></tr></thead>
       <tbody>
       
         <tr><td>investment head</td>
-          <td><span class="badge ok">verified</span></td>
+          <td><span class="pill pos">verified</span></td>
           <td class="muted">Applied v1 — cap clamped to 10%; airline restriction recorded.</td></tr>
       
-        <tr><td>spoof@example.com</td>
-          <td><span class="badge bad">ignored</span></td>
+        <tr><td>unverified sender</td>
+          <td><span class="pill neg">ignored</span></td>
           <td class="muted">Ignored — From not the allowed sender / DKIM fail.</td></tr>
-      
-      </tbody>
-    </table></div>
-    <div class="tablewrap" style="margin-top:14px"><table>
-      <thead><tr><th>Job</th><th>Last success</th><th>Status</th></tr></thead>
-      <tbody>
-      
-        <tr><td class="sym">report</td><td class="muted">2026-12-17 13:30</td>
-          <td><span class="badge ok">ok</span></td></tr>
-      
-        <tr><td class="sym">open</td><td class="muted">2026-12-17 14:40</td>
-          <td><span class="badge ok">ok</span></td></tr>
-      
-        <tr><td class="sym">midday</td><td class="muted">2026-12-17 17:00</td>
-          <td><span class="badge ok">ok</span></td></tr>
-      
-        <tr><td class="sym">inbox</td><td class="muted">2026-12-17 17:00</td>
-          <td><span class="badge ok">ok</span></td></tr>
-      
-        <tr><td class="sym">linkcheck</td><td class="muted">2026-12-17 12:30</td>
-          <td><span class="badge ok">ok</span></td></tr>
-      
-        <tr><td class="sym">exit</td><td class="muted">2026-12-16 20:30</td>
-          <td><span class="badge ok">ok</span></td></tr>
-      
-        <tr><td class="sym">mark</td><td class="muted">2026-12-16 21:30</td>
-          <td><span class="badge ok">ok</span></td></tr>
       
       </tbody>
     </table></div>
   </div>
 </div>
-</main>
 
-<footer class="foot"><div class="wrap">
-  Anchorline Capital pilot · Alpaca <strong>paper</strong> account · not investment advice,
-  a learning exercise. Public, read-only; production would add authentication.
-</div></footer>
+<h2>Job health</h2>
+<div class="jobstrip">
+  
+  <div class="jobcell">
+    <div class="jobrow"><span class="sym">report</span>
+      <span class="pill pos">ok</span></div>
+    <div class="muted" style="font-size:12px">last 2026-12-17 13:30</div>
+  </div>
+  
+  <div class="jobcell">
+    <div class="jobrow"><span class="sym">open</span>
+      <span class="pill pos">ok</span></div>
+    <div class="muted" style="font-size:12px">last 2026-12-17 14:40</div>
+  </div>
+  
+  <div class="jobcell">
+    <div class="jobrow"><span class="sym">midday</span>
+      <span class="pill pos">ok</span></div>
+    <div class="muted" style="font-size:12px">last 2026-12-17 17:00</div>
+  </div>
+  
+  <div class="jobcell">
+    <div class="jobrow"><span class="sym">inbox</span>
+      <span class="pill pos">ok</span></div>
+    <div class="muted" style="font-size:12px">last 2026-12-17 17:00</div>
+  </div>
+  
+  <div class="jobcell">
+    <div class="jobrow"><span class="sym">linkcheck</span>
+      <span class="pill pos">ok</span></div>
+    <div class="muted" style="font-size:12px">last 2026-12-17 12:30</div>
+  </div>
+  
+  <div class="jobcell">
+    <div class="jobrow"><span class="sym">exit</span>
+      <span class="pill pos">ok</span></div>
+    <div class="muted" style="font-size:12px">last 2026-12-16 20:30</div>
+  </div>
+  
+  <div class="jobcell">
+    <div class="jobrow"><span class="sym">mark</span>
+      <span class="pill pos">ok</span></div>
+    <div class="muted" style="font-size:12px">last 2026-12-16 21:30</div>
+  </div>
+  
+</div>
+</main>
+</div>
+<script src="../assets/app.js" defer></script>
 </body>
 </html>

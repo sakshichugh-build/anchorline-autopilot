@@ -2,51 +2,64 @@
 {% block active %}anand{% endblock %}
 {% block title %}Owner view — Mr Anand{% endblock %}
 {% block content %}
-<h1>Owner view</h1>
-<p class="sub">Mr Anand · one screen, the whole pilot at a glance</p>
-
-<div class="grid2">
-  <div class="card">
-    <div class="k muted" style="font-size:12px;text-transform:uppercase;letter-spacing:.04em">Equity</div>
-    <div class="hero {{ total_return|signclass }}">{{ nav|money }}</div>
-    <div class="{{ total_return|signclass }}" style="font-size:15px">
-      {{ total_return|pct }} total · {{ vs_spy|pct }} vs SPY</div>
-    {{ chart|safe }}
-    <div class="legend"><span><i class="n"></i>Portfolio</span><span><i class="s"></i>SPY</span></div>
-  </div>
+<div class="titlerow">
   <div>
-    <div class="kpis" style="grid-template-columns:1fr 1fr">
-      <div class="kpi"><div class="k">Completed trades</div><div class="v">{{ completed }}/{{ target }}</div></div>
-      <div class="kpi"><div class="k">Win rate</div><div class="v">{{ win_rate|pct0 }}</div></div>
-      <div class="kpi"><div class="k">Largest position</div><div class="v">{{ largest_pct|pct0 }}</div>
-        <div class="d muted">ceiling 10%</div></div>
-      <div class="kpi"><div class="k">Cash reserve</div><div class="v">{{ (cash/nav*100)|round(1) }}%</div></div>
-    </div>
-    <div class="card">
-      <h2 style="margin-top:0">Today's status</h2>
-      <p style="margin:0 0 10px">
-        {% if jobs %}{{ jobs[-1].status }} · last job {{ jobs[-1].job }} at {{ jobs[-1].last_success }}
-        {% else %}Awaiting first session.{% endif %}</p>
-      <p class="muted" style="margin:0">
-        <span class="badge ok">✓ rule-compliant</span>
-        no position over 10% of NAV · cash never negative · no margin, no shorting ·
-        every open position sells by the Fri close.</p>
+    <h1>Owner</h1>
+    <p class="sub">Mr Anand · the whole pilot on one screen.
+      {{ '+' if above_anchor>=0 }}{{ above_anchor|money }} above the $100,000 anchor, {{ vs_spy|pct }} versus SPY.</p>
+  </div>
+  <div class="freshness">16–18 Dec 2026</div>
+</div>
+
+<div class="kpis">
+  <div class="kpi lead"><div class="k">Equity (NAV)</div><div class="v">{{ nav|money }}</div>
+    <div class="d {{ total_return|signclass }}">{{ total_return|pct }} total</div></div>
+  <div class="kpi"><div class="k">Win rate</div><div class="v">{{ win_rate|pct0 }}</div>
+    <div class="d muted">{{ completed }} of {{ target }} trades</div></div>
+  <div class="kpi"><div class="k">Largest position</div><div class="v">{{ largest_pct|pct0 }}</div>
+    <div class="d muted">ceiling 10%</div></div>
+  <div class="kpi"><div class="k">Cash reserve</div><div class="v">{{ cash_pct|round(1) }}<span class="u">%</span></div>
+    <div class="d muted">floor 10%</div></div>
+</div>
+
+<div class="row-main">
+  <div class="card chartwrap">
+    <div class="card-head"><h2>Equity vs SPY</h2><span class="period">since the $100k start</span></div>
+    {{ chart|safe }}
+    <div class="chartlegend"><span><i></i>Portfolio</span><span class="s"><i></i>SPY</span></div>
+  </div>
+  <div class="anchored">
+    <div class="lead-fig {{ above_anchor|signclass }}">{{ '+' if above_anchor>=0 }}{{ above_anchor|money }}</div>
+    <div class="lead-cap">above the $100,000 anchor</div>
+    <ul class="rules">
+      <li><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+        <span>No position over 10% of NAV <span class="r-val">· max {{ largest_pct|pct0 }}</span></span></li>
+      <li><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+        <span>Cash never negative <span class="r-val">· {{ cash_pct|round(1) }}% in cash</span></span></li>
+      <li><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+        <span>No margin, no shorting <span class="r-val">· long only</span></span></li>
+      <li><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+        <span>Every position sold by the Friday close</span></li>
+    </ul>
+    <div class="flatten">
+      <span class="muted">Last job</span>
+      <span class="d">{% if jobs %}{{ jobs[-1].job }} · {{ jobs[-1].status }}{% else %}awaiting first session{% endif %}</span>
     </div>
   </div>
 </div>
 
 <h2>Completed trades</h2>
-<div class="tablewrap"><table>
+<div class="tablewrap scroll"><table data-sortable>
   <thead><tr><th>Symbol</th><th>Event</th><th class="num">Size</th>
-    <th class="num">P&amp;L</th><th class="num">Held</th><th>Reason</th></tr></thead>
+    <th class="num">P&amp;L</th><th class="num">Held</th><th class="no-sort">Reason</th></tr></thead>
   <tbody>
   {% for t in closed %}
-    <tr><td class="sym">{{ t.symbol }}</td><td>{{ t.event_type }}</td>
+    <tr><td class="sym">{{ t.symbol }}</td><td class="muted">{{ t.event_type }}</td>
       <td class="num">{{ t.pct_of_nav|pct0 }}</td>
-      <td class="num {{ t.pnl|signclass }}">{{ t.pnl|money2 }} ({{ t.pnl_pct|pct }})</td>
+      <td class="num {{ t.pnl|signclass }}" data-sort="{{ t.pnl }}">{{ t.pnl|money2 }} <span class="muted">({{ t.pnl_pct|pct }})</span></td>
       <td class="num">{{ t.days_held }}d</td>
       <td class="reason">{{ t.reason }}</td></tr>
-  {% else %}<tr><td colspan="6" class="muted">No completed trades yet.</td></tr>{% endfor %}
+  {% else %}<tr><td colspan="6" class="empty">No completed trades yet.</td></tr>{% endfor %}
   </tbody>
 </table></div>
 {% endblock %}
