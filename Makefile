@@ -1,4 +1,4 @@
-.PHONY: test site seed status run clean
+.PHONY: test site seed status run send-test clean
 PY=.venv/bin/python
 
 test:
@@ -6,6 +6,9 @@ test:
 
 seed:
 	$(PY) scripts/seed_demo.py
+
+send-test:   # fire one real report to REPORT_TO to prove Gmail works
+	$(PY) scripts/send_test_email.py
 
 site:
 	$(PY) -m autopilot build-site
