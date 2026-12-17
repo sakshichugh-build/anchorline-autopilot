@@ -8,3 +8,4 @@
 {"run_id": "2026-12-16-exit-backup", "job": "exit-backup", "status": "done", "note": "", "ts": "2026-12-17T01:37:45.642620+00:00"}
 {"run_id": "2026-12-17-inbox", "job": "inbox", "status": "done", "note": "", "ts": "2026-12-17T06:43:42.858015+00:00"}
 {"run_id": "2026-12-17-linkcheck", "job": "linkcheck", "status": "done", "note": "", "ts": "2026-12-17T17:59:16.947757+00:00"}
+{"run_id": "2026-12-17-report", "job": "report", "status": "done", "note": "", "ts": "2026-12-17T18:33:39.274089+00:00"}
