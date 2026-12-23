@@ -11,7 +11,9 @@ from .universe import resolve_symbols
 
 def _ua() -> str:
     # SEC requires a descriptive User-Agent, supplied by the owner via env.
-    return os.environ.get("SEC_USER_AGENT", "Anchorline Pilot pilot@example.com")
+    # An unset GitHub secret exports as "", so fall back on empty, not just missing:
+    # an empty User-Agent makes SEC return 403 on every request.
+    return os.environ.get("SEC_USER_AGENT", "").strip() or "Anchorline Pilot pilot@example.com"
 
 
 def verify_url(url: str, timeout: float = 15.0):  # pragma: no cover
