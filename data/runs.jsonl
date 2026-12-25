@@ -55,3 +55,4 @@
 {"run_id": "2026-12-24-midday", "job": "midday", "status": "done", "note": "", "ts": "2026-12-24T21:51:14.325624+00:00"}
 {"run_id": "2026-12-24-exit", "job": "exit", "status": "done", "note": "", "ts": "2026-12-25T00:36:01.859116+00:00"}
 {"run_id": "2026-12-24-exit-backup", "job": "exit-backup", "status": "done", "note": "", "ts": "2026-12-25T00:48:18.614659+00:00"}
+{"run_id": "2026-12-24-mark", "job": "mark", "status": "done", "note": "", "ts": "2026-12-25T01:38:38.972380+00:00"}
