@@ -77,3 +77,4 @@
 {"run_id": "2026-12-29-inbox", "job": "inbox", "status": "done", "note": "", "ts": "2026-12-29T10:07:47.102530+00:00"}
 {"run_id": "2026-12-29-linkcheck", "job": "linkcheck", "status": "done", "note": "", "ts": "2026-12-29T20:16:28.760649+00:00"}
 {"run_id": "2026-12-29-report", "job": "report", "status": "done", "note": "", "ts": "2026-12-29T20:54:23.084404+00:00"}
+{"run_id": "2026-12-29-open", "job": "open", "status": "done", "note": "", "ts": "2026-12-29T21:29:24.459388+00:00"}
