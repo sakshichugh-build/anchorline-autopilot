@@ -75,3 +75,4 @@
 {"run_id": "2026-12-28-exit-backup", "job": "exit-backup", "status": "done", "note": "", "ts": "2026-12-29T03:14:55.683913+00:00"}
 {"run_id": "2026-12-28-mark", "job": "mark", "status": "done", "note": "", "ts": "2026-12-29T03:55:51.210998+00:00"}
 {"run_id": "2026-12-29-inbox", "job": "inbox", "status": "done", "note": "", "ts": "2026-12-29T10:07:47.102530+00:00"}
+{"run_id": "2026-12-29-linkcheck", "job": "linkcheck", "status": "done", "note": "", "ts": "2026-12-29T20:16:28.760649+00:00"}
