@@ -92,3 +92,4 @@
 {"run_id": "2026-12-31-report", "job": "report", "status": "done", "note": "", "ts": "2026-12-31T20:38:28.297477+00:00"}
 {"run_id": "2026-12-31-open", "job": "open", "status": "done", "note": "", "ts": "2026-12-31T21:00:45.936792+00:00"}
 {"run_id": "2026-12-31-midday", "job": "midday", "status": "done", "note": "", "ts": "2026-12-31T22:30:27.768783+00:00"}
+{"run_id": "2026-12-31-exit", "job": "exit", "status": "done", "note": "", "ts": "2027-01-01T01:32:14.007828+00:00"}
