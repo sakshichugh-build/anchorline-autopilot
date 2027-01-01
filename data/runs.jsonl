@@ -97,3 +97,4 @@
 {"run_id": "2026-12-31-mark", "job": "mark", "status": "done", "note": "", "ts": "2027-01-01T02:01:49.739942+00:00"}
 {"run_id": "2027-01-01-inbox", "job": "inbox", "status": "done", "note": "", "ts": "2027-01-01T10:22:11.987969+00:00"}
 {"run_id": "2027-01-01-linkcheck", "job": "linkcheck", "status": "done", "note": "", "ts": "2027-01-01T20:13:35.867008+00:00"}
+{"run_id": "2027-01-01-report", "job": "report", "status": "done", "note": "", "ts": "2027-01-01T20:57:39.744574+00:00"}
